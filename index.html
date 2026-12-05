@@ -29,7 +29,7 @@ var CONFIG = {
   // 배달 지도(약도) 이미지. 비우면 지도 영역을 숨김.
   MAP_IMG: 'img/map.jpg',
   CANDIDATE_PHOTOS: { 1: 'img/s7.jpg', 2: 'img/c2.jpg', 3: 'img/s2.jpg', 4: 'img/h5.jpg' },
-  HIDDEN_PHOTOS: ['img/h1.jpg', 'img/h2.jpg', 'img/h3.jpg', 'img/h4.jpg', 'img/h5.jpg', 'img/h6.jpg', ''],
+  HIDDEN_PHOTOS: ['img/h1.jpg', 'img/h2.jpg', 'img/h3.jpg', 'img/h4.jpg', 'img/h5.jpg', 'img/h6.jpg', ['img/h7.jpg', 'img/h7b.jpg']],
 
   // 정거장 9곳. answers는 띄어쓰기·대소문자·문장부호를 무시하고 비교함.
   STATIONS: [
@@ -156,15 +156,66 @@ var CONFIG = {
     { no: '④', text: '그 편지는 하트로 봉해져 있다', afterArrival: true }
   ],
 
-  // 숨은 우체통 (설명만)
+  // 숨은 우체통 7곳. 그림 속 단서를 맞히면 '숨은 이야기'가 열림. credit은 받침대에 적힌 작품 정보.
   HIDDEN: [
-    { name: '진주 목걸이 부인', where: '금은방 앞' },
-    { name: '빨간 재킷 아가씨', where: '빈 점포 앞' },
-    { name: '한복 소녀', where: '빈 점포 앞' },
-    { name: '화가 ‘진아틀리에’', where: '철거 공터 앞' },
-    { name: '파란 양복·항공우편', where: '공방 꽃향기 앞' },
-    { name: '기도하는 아이', where: '2025 손편지축제 수상작' },
-    { name: '번개·무지개 날씨 우체통', where: '거리 어딘가' }
+    { name: '진주 목걸이 부인', where: '금은방 앞',
+      q: '부인이 목에 건 것은?', answers: ['진주', '진주목걸이', '목걸이'], hint: '동글동글 하얀 알이 줄줄이 꿰어져 있어요.',
+      story: { to: '마흔 해를 같이 산 당신에게', sign: '진주 목걸이 부인이', body: [
+        '결혼식 날 당신이 걸어 준 이 목걸이, 아직도 제일 아껴요.',
+        '반지도 시계도 바꿨지만 이것만은 못 바꾸겠더라고요.',
+        '알 하나하나가 우리가 버틴 해 같아서요.',
+        '올해도 무사히 한 알 더 꿰었네요.'
+      ] } },
+    { name: '빨간 재킷 아가씨', where: '빈 점포 앞',
+      q: '아가씨가 입은 재킷은 무슨 색?', answers: ['빨강', '빨간색', '빨간', '레드', '빨강색'], hint: '우체통과 같은 색이에요.',
+      story: { to: '첫 출근 날의 나에게', sign: '빨간 재킷 아가씨가', body: [
+        '긴장해서 제일 밝은 재킷을 골랐던 날 기억나?',
+        '그 가게는 문을 닫았지만, 너는 아직 여기 서 있어.',
+        '잘 버텼어. 오늘은 재킷 단추 하나 풀고 쉬어도 돼.'
+      ] } },
+    { name: '한복 소녀', where: '빈 점포 앞',
+      q: '소녀가 입은 치마는 무슨 색?', answers: ['노랑', '노란색', '노란', '노랑색', '샛노랑'], hint: '병아리, 개나리와 같은 색이에요.',
+      story: { to: '설날마다 한복을 꺼내 주던 할머니께', sign: '한복 소녀가', body: [
+        '할머니, 올해도 노란 치마 입었어요.',
+        '고름은 아직 혼자 못 매서 엄마가 매 줬어요.',
+        '세배하면 할머니가 주던 사탕 맛이 생각나요.',
+        '다음 설에는 제가 할머니 고름 매 드릴게요.'
+      ] } },
+    { name: '화가 ‘진아틀리에’', where: '철거 공터 앞',
+      q: '화가가 손에 든 그림 도구는?', answers: ['붓', '팔레트', '붓과팔레트', '물감'], hint: '물감을 찍어 그림을 그리는 도구예요.',
+      story: { to: '이 거리의 빈 벽들에게', sign: '진아틀리에 화가가', body: [
+        '비어 있는 벽을 보면 자꾸 붓이 근질거려요.',
+        '이 거리의 우체통들도 처음엔 다 빨간색뿐이었대요.',
+        '누군가 얼굴을 그려 주니까 사람들이 말을 걸기 시작했죠.',
+        '언젠가 저 공터에도 웃는 얼굴 하나 그려 줄게요.'
+      ] } },
+    { name: '파란 양복 신사', where: '공방 꽃향기 앞',
+      q: '이 우체통에 적힌 축제 이름은? (○○○축제)', answers: ['손편지', '손편지축제', '제1회손편지축제'], hint: '손으로 꾹꾹 눌러 쓴 편지를 기념하는 축제예요.',
+      credit: '2018년 제1회 손편지축제 기념 우체통',
+      story: { to: '처음 이 거리에 편지를 쓰러 온 사람들에게', sign: '파란 양복 신사가', body: [
+        '2018년 첫 손편지축제 날, 이 거리는 종이 냄새로 가득했어요.',
+        '삐뚤빼뚤한 글씨일수록 오래 읽히더군요.',
+        '나는 그날 받은 항공우편을 아직 손에 들고 있어요.',
+        '답장을 쓸 용기가 생기면, 그때 이 손을 내려놓을게요.'
+      ] } },
+    { name: '기도하는 아이', where: '예술촌 가는 길, 계단 근처',
+      q: '우체통 옆면에 적힌 두 글자는?', answers: ['기도'], hint: '두 손을 모으고 마음속으로 하는 것이에요.',
+      credit: '2025년 제8회 손편지축제 수상작 · 안예온',
+      story: { to: '우리 가족에게', sign: '기도하는 아이가', body: [
+        '아빠 허리 안 아프게 해 주세요.',
+        '엄마가 오늘은 일찍 오게 해 주세요.',
+        '동생이랑 덜 싸우게 해 주세요. 조금만요.',
+        '그리고 이 편지를 읽는 사람도 오늘 좋은 일 생기게 해 주세요.'
+      ] } },
+    { name: '번개·무지개 날씨 우체통', where: '예술촌 가는 길, 계단 옆',
+      q: '검은 면에 그려진 노란 것은?', answers: ['번개', '번개모양', '천둥번개'], hint: '먹구름 아래에서 번쩍! 하는 것이에요.',
+      credit: '2025년 제8회 손편지축제 수상작 · 최유라',
+      story: { to: '오늘 마음에 비가 오는 사람에게', sign: '날씨 우체통이', body: [
+        '내 앞면엔 번개가 치고, 옆면엔 무지개가 떠 있어요.',
+        '사람들은 보통 한쪽만 보고 지나가요.',
+        '그런데 조금만 돌아서 보면 둘 다 같은 하늘이에요.',
+        '지금 번개 쪽에 서 있다면, 한 걸음만 옆으로 와 보세요.'
+      ] } }
   ],
 
   // 이벤트 기록 훅. 지금은 콘솔에만 남김. 개인정보는 절대 넣지 않음.
@@ -330,6 +381,9 @@ details.mapbox summary::-webkit-details-marker{display:none}
 details.mapbox summary::after{content:'펼치기';font-size:14px;font-weight:700;color:var(--red)}
 details.mapbox[open] summary::after{content:'접기'}
 details.mapbox img{display:block;width:100%;height:auto;border-top:1px solid var(--line)}
+.hid.grid a.hl{display:block;text-decoration:none;color:inherit}
+.hid.grid .hs{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--navy);background:var(--sky-soft);border-radius:999px;padding:2px 8px;margin:0 0 4px;width:max-content;max-width:100%}
+.hid.grid .hs.on{background:var(--red);color:#fff}
 footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -352,7 +406,9 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
   var DEMO = params.get('demo'); // 시연용(기기에 저장 안 함): ?demo=1 편지 4통+도착, ?demo=2 편지 1통+도착, ?demo=9 전부 열림+도착
 
   /* ---------- 상태 (localStorage, 실패해도 메모리로 동작) ---------- */
-  function blank() { return { opened: {}, tries: {}, arrivedAt: null, magnetAt: null }; }
+  function blank() { return { opened: {}, tries: {}, hidden: {}, arrivedAt: null, magnetAt: null }; }
+  function hiddenCount() { return CONFIG.HIDDEN.filter(function (h, i) { return state.hidden['h' + (i + 1)]; }).length; }
+  function hidPhotos(i) { var p = (CONFIG.HIDDEN_PHOTOS || [])[i]; return !p ? [] : (typeof p === 'string' ? [p] : p); }
   var state = blank();
   if (DEMO) {
     var t = Date.now();
@@ -365,7 +421,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       if (raw) {
         var p = JSON.parse(raw);
         if (p && typeof p === 'object') {
-          state.opened = p.opened || {}; state.tries = p.tries || {};
+          state.opened = p.opened || {}; state.tries = p.tries || {}; state.hidden = p.hidden || {};
           state.arrivedAt = p.arrivedAt || null; state.magnetAt = p.magnetAt || null;
         }
       }
@@ -468,8 +524,9 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       return '<li class="' + (lock ? 'locked' : '') + '"><span class="k">' + c.no + '</span><span>' + (lock ? '예술촌 1층에서 도착 코드를 넣으면 열려요' : esc(c.text)) + '</span></li>';
     }).join('');
     var hid = CONFIG.HIDDEN.map(function (h, i) {
-      var src = (CONFIG.HIDDEN_PHOTOS || [])[i];
-      return '<li>' + (src ? '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진" loading="lazy">' : '<span class="noimg">사진 없음</span>') + esc(h.name) + '<span>' + esc(h.where) + '</span></li>';
+      var src = hidPhotos(i)[0], found = !!state.hidden['h' + (i + 1)];
+      return '<li><a class="hl" href="#h' + (i + 1) + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진" loading="lazy">' : '<span class="noimg">사진 없음</span>') +
+        '<em class="hs ' + (found ? 'on' : '') + '">' + (found ? '이야기 열림' : '찾으면 눌러요') + '</em>' + esc(h.name) + '<span>' + esc(h.where) + '</span></a></li>';
     }).join('');
     return '<p class="eyebrow">배달 가방</p><h1 tabindex="-1" class="sr">배달 가방</h1>' +
       '<div class="progress"><span class="big">' + n + '/' + S.length + '</span><span>배달</span></div>' +
@@ -481,7 +538,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       '<div class="env-card"><div class="inner"><p style="margin-bottom:4px">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p><ul class="clues">' + clues + '</ul>' +
       '<a class="btn ghost" href="#reply" style="margin-top:14px">정원에게 답장하기</a></div></div>' +
       '<h2>숨은 우체통 ' + CONFIG.HIDDEN.length + '개</h2>' +
-      '<p class="muted" style="font-size:16px">찾으면 사진을 찍어 예술촌에서 보여 주세요.</p>' +
+      '<p class="muted" style="font-size:16px">길에서 찾았다면 눌러서 단서를 넣어 보세요. 숨은 이야기가 열려요. (' + hiddenCount() + '/' + CONFIG.HIDDEN.length + ')</p>' +
       '<div class="card"><ul class="hid grid">' + hid + '</ul></div>' +
       '<h2>마지막 배달지</h2>' +
       '<div class="env-card"><div class="inner"><p style="margin:0"><b>군산시민예술촌 1층</b>에 도착하면, 4칸 우편함 옆 포스터에서 <b>도착 코드</b>를 찾아 입력하세요.</p>' +
@@ -530,6 +587,30 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       '<div class="nav-st"><a class="btn ghost" href="#map">배달 가방</a></div></div>';
   }
 
+  function storyHTML(h) {
+    return '<article class="letter letter-in"><div class="paper">' +
+      '<p class="to">' + esc(h.story.to) + '</p>' +
+      h.story.body.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') +
+      '<p class="sign">— ' + esc(h.story.sign) + '</p></div></article>' +
+      '<p class="ask" style="font-size:17px">숨은 이야기를 찾았어요</p>' +
+      '<div class="stack"><a class="btn navy" href="#map">배달 가방으로</a></div>';
+  }
+  function vHidden(id) {
+    var h = CONFIG.HIDDEN[id - 1], ph = hidPhotos(id - 1);
+    var pics = ph.length ? '<figure class="ph' + (ph.length > 1 ? ' two' : '') + '">' + ph.map(function (src, i) {
+      return '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진' + (ph.length > 1 ? ' ' + (i + 1) : '') + '" loading="lazy">'; }).join('') +
+      '<figcaption>' + (h.credit ? esc(h.credit) : '사진 속 우체통을 찾아보세요') + '</figcaption></figure>' : '';
+    var head = pics + '<div class="st-head"><p class="eyebrow" style="margin-top:4px">숨은 우체통</p><h1 tabindex="-1">' + esc(h.name) + '</h1><p class="where">' + esc(h.where) + '</p></div>';
+    if (state.hidden['h' + id]) return head + storyHTML(h);
+    var tries = state.tries['h' + id] || 0;
+    return head + '<div id="lockBox"><form class="card" id="hf" autocomplete="off" novalidate style="margin-top:18px">' +
+      '<label class="q" for="ans">' + esc(h.q) + '</label>' +
+      '<input class="ans" id="ans" type="text" enterkeyhint="done" placeholder="그림 속 단서를 입력" autocapitalize="off" spellcheck="false">' +
+      '<div class="msg ' + (tries >= 2 ? 'hint' : '') + '" id="msg" role="status">' + (tries >= 2 ? '살짝 힌트: ' + esc(h.hint) : '') + '</div>' +
+      '<button class="btn" type="submit">숨은 이야기 열기</button></form>' +
+      '<div class="nav-st"><a class="btn ghost" href="#map">배달 가방</a></div></div>';
+  }
+
   function vArrive() {
     if (state.arrivedAt) {
       return '<p class="eyebrow">예술촌 도착</p><h1 tabindex="-1">이미 도착했어요</h1><p style="margin-top:12px">' + fmt(state.arrivedAt) + '에 도착 확인을 마쳤어요.</p>' +
@@ -561,7 +642,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
         '<a class="btn ghost" href="#map">배달 가방 보기</a>';
     }
     return '<h1 tabindex="-1" class="sr">배달 완료</h1>' + stampSvg(fmt(state.arrivedAt)) +
-      '<div class="stats"><div><b>' + n + '통</b><span>배달한 편지</span></div><div><b style="font-size:18px;line-height:1.9">' + fmt(state.arrivedAt) + '</b><span>도착</span></div></div>' +
+      '<div class="stats"><div><b>' + n + '통</b><span>배달한 편지</span></div><div><b>' + hiddenCount() + '개</b><span>숨은 이야기</span></div><div><b style="font-size:16px;line-height:2.1">' + fmt(state.arrivedAt) + '</b><span>도착</span></div></div>' +
       box + '<a class="btn" href="#reply" style="margin-top:12px">정원에게 답장하기</a>';
   }
 
@@ -585,8 +666,10 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
   function route() {
     var h = (location.hash || '#home').slice(1);
     var m = /^s([1-9])$/.exec(h);
+    var hm = /^h([1-9])$/.exec(h);
     var html;
     if (m && S[+m[1] - 1]) html = vStation(+m[1]);
+    else if (hm && CONFIG.HIDDEN[+hm[1] - 1]) html = vHidden(+hm[1]);
     else if (ROUTES[h]) html = { home: vHome, map: vMap, arrive: vArrive, done: vDone, reply: vReply }[h]();
     else { h = 'home'; html = vHome(); }
     $app.innerHTML = html;
@@ -599,6 +682,26 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
   }
 
   function bind(h, sid) {
+    var hmb = /^h([1-9])$/.exec(h);
+    if (hmb) {
+      var hf = document.getElementById('hf'); if (!hf) return;
+      var hid = +hmb[1];
+      hf.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var hh = CONFIG.HIDDEN[hid - 1], v = document.getElementById('ans').value, msg = document.getElementById('msg');
+        if (!norm(v)) { msg.className = 'msg err'; msg.textContent = '그림 속 단서를 입력해 주세요.'; return; }
+        if (match(v, hh.answers)) {
+          state.hidden['h' + hid] = Date.now(); save();
+          track('hidden_open', { hidden: hid });
+          document.getElementById('lockBox').outerHTML = storyHTML(hh);
+        } else {
+          var k = 'h' + hid; state.tries[k] = (state.tries[k] || 0) + 1; save();
+          if (state.tries[k] >= 2) { msg.className = 'msg hint'; msg.textContent = '살짝 힌트: ' + hh.hint; }
+          else { msg.className = 'msg err'; msg.textContent = '음, 그림을 한 번 더 천천히 볼까요?'; }
+        }
+      });
+      return;
+    }
     if (sid) {
       var f = document.getElementById('qf'); if (!f) return;
       f.addEventListener('submit', function (e) {
