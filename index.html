@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1F2A44">
+<meta name="robots" content="noindex">
+<title>다림의 편지</title>
+<script>
+/* =====================================================================
+   운영 설정값 — 바꿀 것은 이 CONFIG 하나뿐입니다. (README.md 참고)
+   ===================================================================== */
+var CONFIG = {
+  // 예술촌 1층 포스터에 적힌 도착 코드. 여러 개 넣을 수 있음(띄어쓰기·대소문자 무시).
+  ARRIVAL_CODES: ['그해겨울'],
+  // 추첨 응모 폼 주소(구글폼 등). 비워 두면 '준비 중'으로 표시.
+  FORM_URL: '',
+  // 군산시민예술촌 운영시간 문구
+  HOURS: '운영시간 확인 중',
+  // 기념 마그넷 지급에 필요한 편지 수
+  MIN_LETTERS_FOR_MAGNET: 3,
+
+  // 우체통 사진 (img 폴더). 작가·관리기관 동의 전에는 외부 공개 금지. 비우면 그림 일러스트로 대체.
+  PHOTOS: {
+    s1: ['img/s1.jpg'], s2: ['img/s2.jpg'], s3: ['img/s3a.jpg', 'img/s3b.jpg'], s4: ['img/s4.jpg'],
+    s5: ['img/s5.jpg'], s6: ['img/s6.jpg'], s7: ['img/s7.jpg'], s8: ['img/s8.jpg'], s9: ['img/s9.jpg']
+  },
+  // 배달 지도(약도) 이미지. 비우면 지도 영역을 숨김.
+  MAP_IMG: 'img/map.jpg',
+  CANDIDATE_PHOTOS: { 1: 'img/s7.jpg', 2: 'img/c2.jpg', 3: 'img/s2.jpg', 4: 'img/h5.jpg' },
+  HIDDEN_PHOTOS: ['img/h1.jpg', 'img/h2.jpg', 'img/h3.jpg', 'img/h4.jpg', 'img/h5.jpg', 'img/h6.jpg', ''],
+
+  // 정거장 9곳. answers는 띄어쓰기·대소문자·문장부호를 무시하고 비교함.
+  STATIONS: [
+    { id: 1, name: '천구백오십칠 씨', place: '군산우체국 건물 앞', color: '#8A6A3B',
+      q: '이 우체통에 적힌 두 연도 중 앞의 것은?',
+      answers: ['1957', '1957년', '천구백오십칠'],
+      hint: '우체통 몸통에 적힌 네 자리 숫자 두 개를 찾아보세요. 작은 숫자가 정답이에요.',
+      letters: [{ to: '그동안 편지를 맡긴 모든 분께', sign: '우체국 앞에서, 천구백오십칠 올림', body: [
+        '당신들이 맡긴 마음, 하나도 잊지 않았습니다.',
+        '이 자리에 선 지 오래되어 눈은 침침해졌지만, 봉투에 남아 있던 손의 온기는 아직 기억합니다.',
+        '어떤 편지는 기쁜 소식이었고, 어떤 편지는 끝내 답장이 오지 않았지요.',
+        '그래도 나는 한 통도 허투루 보낸 적이 없습니다.',
+        '오늘은 새 배달부가 왔다니 반갑습니다. 이 거리의 우체통들이 품은 말을 천천히 들어 주세요.'
+      ] }] },
+    { id: 2, name: '봉투 씨', place: '휴대폰 매장 앞', color: '#2E2E2E',
+      q: '두 손에 든 편지는 무슨 모양으로 봉해져 있나요?',
+      answers: ['하트', '하트모양', '하트 모양', '♥', '❤'],
+      hint: '봉투 가운데 붙은 봉인을 보세요. 좋아하는 마음을 그릴 때 쓰는 모양이에요.',
+      letters: [{ to: '매일 사진을 찾으러 오던 당신에게', sign: '휴대폰 매장 앞에서, 봉투 씨가', body: [
+        '내일은 꼭 부치자고, 오늘도 생각만 했어요.',
+        '당신이 사진을 찾으러 올 시간이면 괜히 안경을 한 번 더 닦게 돼요.',
+        '봉투는 벌써 단단히 봉해 두었는데, 손에서 놓는 일이 제일 어렵네요.',
+        '거창한 말은 쓰지 못했어요.',
+        '당신이 웃을 때 가게 안이 조금 따뜻해진다는 것, 그것뿐이에요.'
+      ] }] },
+    { id: 3, name: '일기 소년·시집 소녀', place: '스시 가게 앞과 그 옆 카페 앞 (우체통 두 개)', color: '#3A5A8C',
+      q: '세일러복 학생이 안은 책의 표지 글자는?',
+      answers: ['시집'],
+      hint: '소녀 쪽 우체통을 보세요. 두 글자, 시를 모아 엮은 책이에요.',
+      letters: [
+        { to: '시집 소녀에게', sign: '일기 소년이', body: [
+          '네가 빌려준 시집, 아직 못 돌려줬어.',
+          '돌려주고 나면 너한테 말 걸 핑계가 없어질 것 같아서.',
+          '네가 밑줄 친 곳마다 네 생각이 나서 자꾸 다시 읽게 돼.'
+        ] },
+        { to: '일기 소년에게', sign: '시집 소녀가', body: [
+          '일기장에 내 이름 쓰는 거 봤어.',
+          '모른 척했지만, 그날 집에 가는 길이 엄청 짧았어.',
+          '시집은 천천히 돌려줘도 돼.'
+        ] }
+      ] },
+    { id: 4, name: '곰돌이 받은 아이', place: '우체통거리1길 17', color: '#B5651D',
+      q: '아이가 상자에서 꺼내 안고 있는 것은?',
+      answers: ['곰인형', '곰', '곰돌이', '테디베어', '인형', '곰 인형'],
+      hint: '털이 복슬복슬하고 귀가 동그란 친구예요.',
+      letters: [{ to: '산타 할아버지께', sign: '우체통거리1길에서, 곰돌이 받은 아이가', body: [
+        '산타 할아버지, 저도 누군가의 산타가 될래요.',
+        '작년에 받은 곰인형은 지금도 매일 같이 자요.',
+        '그래서 이번엔 제가 제일 아끼는 장난감을 옆집 동생한테 주기로 했어요.',
+        '조금 아깝지만 진짜 조금만 아까워요.',
+        '할아버지도 선물 줄 때 이렇게 두근두근했어요?'
+      ] }] },
+    { id: 5, name: '러닝셔츠 아빠', place: '‘군산 우체통거리’ 걸이 간판 아래', color: '#5B7083',
+      q: '아저씨 배 앞에 있는 접은 종이는?',
+      answers: ['종이비행기', '비행기', '종이 비행기'],
+      hint: '접어서 휙 던지면 날아가는 종이예요.',
+      letters: [{ to: '다 커서 집을 떠난 너에게', sign: '아빠가', body: [
+        '말로는 못 하겠어서 비행기로 접었다.',
+        '네가 집 떠나던 날, 현관에서 잘 가라는 말밖에 못 했지.',
+        '사실은 밥 꼭 챙겨 먹으라고, 힘들면 언제든 오라고 하고 싶었다.',
+        '접는 솜씨가 늘지 않아서 멀리는 못 날아갈 거다.',
+        '그래도 어디쯤 떨어지면 주워서 읽어라.'
+      ] }] },
+    { id: 6, name: '소원 동생·느린 누나', place: '공방 꽃향기 앞 (소원·느린 우체통)', color: '#7A9A5B',
+      q: '남자아이가 안고 있는 것은?',
+      answers: ['풍선', '하트풍선', '하트 풍선'],
+      hint: '하늘로 둥실 떠오르는, 바람을 넣은 것이에요.',
+      note: '가볼 만한 곳: 이 거리의 실제 느린우체통은 주민들이 운영하는 시설이에요. 이용하려면 현장 안내를 따라 주세요.',
+      letters: [{ to: '1년 뒤의 나에게', sign: '소원 동생과 느린 누나가', body: [
+        '오늘 넣은 편지는 1년 뒤에 도착해요.',
+        '동생은 내일 받으면 안 되냐고 한참을 졸랐어요.',
+        '누나는 기다리는 것도 편지의 일부라고 말해 줬어요.',
+        '1년 뒤의 나야, 그때도 이 풍선처럼 가볍게 웃고 있니?',
+        '지금의 고민이 별거 아니었다고, 그때의 네가 말해 주면 좋겠어.'
+      ] }] },
+    { id: 7, name: '엄지 씨', place: '안경점 앞', color: '#D08A1E',
+      q: '이 사람이 손으로 만든 신호는?',
+      answers: ['엄지', '엄지척', 'ok', '오케이', '따봉', '엄지손가락', '최고'],
+      hint: '손가락 하나를 위로 척 세운 모양이에요.',
+      letters: [{ to: '힘들어하던 친구에게', sign: '안경점 앞에서, 엄지 씨가', body: [
+        '‘괜찮아, 잘될 거야’ 말고 다른 말을 했어야 했는데.',
+        '너는 그날 한참 말이 없었고, 나는 그 침묵이 무서워서 아무 말이나 빨리 했어.',
+        '엄지를 치켜드는 건 쉬웠는데, 네 옆에 가만히 앉아 있는 건 어려웠나 봐.',
+        '이번엔 서두르지 않을게.',
+        '네가 말할 때까지 옆에서 기다릴게.'
+      ] }] },
+    { id: 8, name: '선배 집배원 둘', place: '초록 벤치 ‘우체통 거리쉼터’', color: '#2F6B4F',
+      q: '오른쪽 집배원이 목에 두른 것은?',
+      answers: ['목도리', '머플러', '스카프'],
+      hint: '추운 날 목을 감싸는 따뜻한 것이에요.',
+      letters: [{ to: '신입 배달부에게', sign: '거리쉼터에서, 선배 집배원 둘이 (찡긋)', body: [
+        '편지는 늦어도 괜찮아. 도착만 하면 돼.',
+        '처음엔 우리도 길을 헤매고 주소를 잘못 읽곤 했지.',
+        '그래도 한 통씩 건네다 보면, 받는 사람 얼굴이 길을 알려 줘.',
+        '목도리 단단히 두르고, 발이 시리면 쉼터에서 쉬어 가.',
+        '정원을 찾는 마지막 힌트는 예술촌 우편함 옆에 두고 왔어.'
+      ] }] },
+    { id: 9, name: '카레 씨·접시 씨', place: '노란 벤치 ‘우체통 거리쉼터’, 카레집 앞', color: '#C27C2C',
+      q: '남자가 두 손에 든 그릇에 담긴 것은?',
+      answers: ['카레', '커리', '카레라이스', '카레밥', '카레 라이스'],
+      hint: '노란빛으로 김이 나는 한 그릇, 이 벤치 뒤 가게의 대표 메뉴예요.',
+      letters: [{ to: '30년을 같이 산 당신에게', sign: '카레 씨가', ps: '추신 — 접시 씨가: 나도 알아요. 내일도 같이 먹어요.', body: [
+        '30년 같이 카레를 끓이면서, 맛있다는 말만 했네.',
+        '새벽마다 먼저 불을 켜 준 것도, 손님 없는 날 카레를 한 국자 더 떠 준 것도 다 알고 있었어.',
+        '고맙다는 말은 왜 늘 목에서 식어 버리는지 모르겠어.',
+        '올겨울엔 가게 문 닫고 마주 앉아 천천히 먹자.',
+        '이번엔 맛있다는 말 말고, 고맙다고 할게.'
+      ] }] }
+  ],
+
+  // 정원 후보 (정답은 페이지에 절대 넣지 않음 — 1/19 공개)
+  CANDIDATES: [
+    { no: 1, name: '엄지 씨', where: '안경점 앞 · 정거장 7', desc: '쾌활하고 말이 빠른 사람. 손가락으로 신호를 보내요.' },
+    { no: 2, name: '선배 집배원', where: '초록 벤치 거리쉼터 · 정거장 8', desc: '윙크하는 베테랑 배달부. 이 거리의 길을 다 알아요.' },
+    { no: 3, name: '봉투 씨', where: '휴대폰 매장 앞 · 정거장 2', desc: '수줍은 청년. 편지를 두 손에 꼭 쥐고 있어요.' },
+    { no: 4, name: '파란 양복', where: '공방 꽃향기 앞 · 숨은 우체통', desc: '항공우편 봉투를 든 신사. 정거장에는 없어요.' }
+  ],
+
+  // 정원 찾기 힌트. afterArrival: true인 것은 도착 코드 입력 후 공개.
+  CLUES: [
+    { no: '①', text: '안경을 썼다' },
+    { no: '②', text: '편지를 손에 들고 있다' },
+    { no: '③', text: '편지를 나르는 사람이 아니다' },
+    { no: '④', text: '그 편지는 하트로 봉해져 있다', afterArrival: true }
+  ],
+
+  // 숨은 우체통 (설명만)
+  HIDDEN: [
+    { name: '진주 목걸이 부인', where: '금은방 앞' },
+    { name: '빨간 재킷 아가씨', where: '빈 점포 앞' },
+    { name: '한복 소녀', where: '빈 점포 앞' },
+    { name: '화가 ‘진아틀리에’', where: '철거 공터 앞' },
+    { name: '파란 양복·항공우편', where: '공방 꽃향기 앞' },
+    { name: '기도하는 아이', where: '2025 손편지축제 수상작' },
+    { name: '번개·무지개 날씨 우체통', where: '거리 어딘가' }
+  ],
+
+  // 이벤트 기록 훅. 지금은 콘솔에만 남김. 개인정보는 절대 넣지 않음.
+  track: function (event, data) {
+    try { console.log('[track]', event, data || {}); } catch (e) {}
+    // GA4 연결 위치: <head>에 gtag.js 스니펫을 넣은 뒤 아래 주석을 해제하세요.
+    // if (window.gtag) window.gtag('event', event, data || {});
+  }
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+:root{
+  --navy:#1F2A44; --sky:#9CC3E0; --red:#C8102E; --white:#FFFFFF;
+  --paper:#FAF7F0; --ink:#1F2A44; --muted:#56607A; --line:#D9DEE8; --sky-soft:#E9F2F9;
+  --sans:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --serif:'Noto Serif KR','AppleMyungjo','Batang',serif;
+  --airmail:repeating-linear-gradient(135deg,var(--red) 0 12px,var(--white) 12px 20px,var(--navy) 20px 32px,var(--white) 32px 40px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+.wrap{max-width:440px;margin:0 auto;padding:0 16px 48px}
+.airmail{height:8px;background:var(--airmail)}
+header.bar{position:sticky;top:0;z-index:5;background:var(--navy);color:var(--white)}
+header.bar .in{max-width:440px;margin:0 auto;padding:0 16px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+header.bar .brand{font-family:var(--serif);font-weight:700;font-size:18px;text-decoration:none;color:var(--white);min-height:44px;display:flex;align-items:center}
+header.bar .prog{font-size:15px;color:var(--sky);text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 4px}
+h1,h2,h3{font-family:var(--serif);line-height:1.35;margin:0}
+h1{font-size:27px;font-weight:700}
+h1:focus{outline:none}
+h2{font-size:21px;font-weight:700;margin:32px 0 12px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 12px}
+.eyebrow{font-size:15px;color:var(--red);font-weight:700;letter-spacing:.02em;margin:24px 0 6px}
+.muted{color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:12px 18px;border:0;border-radius:10px;background:var(--red);color:var(--white);font:700 17px/1.3 var(--sans);text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.btn:active{transform:translateY(1px)}
+.btn.navy{background:var(--navy)}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn[disabled]{background:#B9BFCC;color:#fff;cursor:default}
+.btn:focus-visible,.card a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.stack>*+*{margin-top:10px}
+
+/* 항공우편 봉투 테두리 카드 */
+.env-card{background:var(--white);padding:6px;background-image:var(--airmail);border-radius:6px;margin:16px 0}
+.env-card>.inner{background:var(--white);border-radius:3px;padding:20px 18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+
+/* 홈 */
+.cert-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cert-title .no{font-size:14px;color:var(--muted)}
+.story{font-family:var(--serif);font-size:18px;line-height:1.85}
+.rules{list-style:none;padding:0;margin:18px 0 0}
+.rules li{display:flex;gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-size:16px}
+.rules li b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.hero-svg{display:block;margin:20px auto 0;width:180px;height:auto}
+
+/* 지도 */
+.progress{display:flex;align-items:baseline;gap:8px}
+.progress .big{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--red);line-height:1}
+.dots{display:flex;gap:6px;margin:12px 0 4px}
+.dots span{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.dots span.on{background:var(--red)}
+.st-list{list-style:none;margin:0;padding:0}
+.st-list li+li{margin-top:10px}
+.st{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;background:var(--white);border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.st .num{flex:0 0 40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:700 17px var(--sans);background:var(--red);border:3px solid var(--c,#999)}
+.st .txt{flex:1;min-width:0}
+.st .nm{display:block;font-weight:700;font-size:17px}
+.st .pl{display:block;font-size:15px;color:var(--muted);line-height:1.45}
+.chip{flex:0 0 auto;font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--sky-soft);color:var(--navy);white-space:nowrap}
+.chip.open{background:var(--red);color:#fff}
+.clues{list-style:none;padding:0;margin:8px 0 0}
+.clues li{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.clues li:first-child{border-top:0}
+.clues .k{font-family:var(--serif);font-weight:700;color:var(--red);flex:0 0 22px}
+.clues li.locked{color:var(--muted)}
+.hid{list-style:none;padding:0;margin:0}
+.hid li{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.hid li:first-child{border-top:0}
+.hid li span{display:block;font-size:15px;color:var(--muted)}
+
+/* 정거장 */
+.illu{display:block;margin:8px auto 0;width:150px;height:auto}
+.st-head{text-align:center;margin-top:12px}
+.st-head .where{font-size:15px;color:var(--muted);margin-top:4px}
+label.q{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:12px}
+input.ans{width:100%;min-height:52px;font:500 18px var(--sans);padding:10px 14px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink)}
+.msg{min-height:26px;margin:10px 0 4px;font-size:16px}
+.msg.err{color:var(--red)}
+.msg.hint{color:var(--navy);background:var(--sky-soft);padding:10px 12px;border-radius:8px}
+.nav-st{display:flex;gap:10px;margin-top:20px}
+.nav-st a{flex:1}
+
+/* 봉투 애니메이션 */
+.envelope{position:relative;width:240px;height:150px;margin:24px auto;perspective:700px}
+.envelope .body{position:absolute;inset:0;background:var(--white);border-radius:4px;border:6px solid transparent;background-image:linear-gradient(#fff,#fff),var(--airmail);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 2px 0 rgba(31,42,68,.12)}
+.envelope .flap{position:absolute;left:0;right:0;top:0;height:86px;background:#F1F4F9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;border-top:6px solid var(--navy);z-index:2}
+.envelope .seal{position:absolute;left:50%;top:70px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--red);z-index:3}
+.envelope.opening .flap{animation:flap .7s ease forwards}
+.envelope.opening .seal{animation:fade .3s ease forwards}
+@keyframes flap{to{transform:rotateX(180deg)}}
+@keyframes fade{to{opacity:0}}
+.letter-in{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .envelope.opening .flap,.envelope.opening .seal,.letter-in{animation:none}
+}
+
+/* 편지지 */
+.letter{background:var(--white);padding:6px;background-image:var(--airmail);border-radius:6px;margin:18px 0}
+.letter .paper{background:#fff;padding:22px 20px 20px;border-radius:3px;background-image:repeating-linear-gradient(#fff 0 33px,#E3ECF4 33px 34px);background-position:0 22px;font-family:var(--serif);font-size:17.5px;line-height:34px}
+.letter .to{font-weight:700}
+.letter p{margin:0}
+.letter .sign{text-align:right;font-weight:600}
+.letter .ps{font-size:16px;color:var(--muted)}
+.letter + .letter{margin-top:14px}
+.ask{font-family:var(--serif);font-size:19px;font-weight:700;text-align:center;color:var(--red);margin:20px 0 14px}
+.note{font-size:15px;color:var(--muted);border-left:3px solid var(--sky);padding:4px 0 4px 12px;margin:8px 0}
+
+/* 완료 */
+.stamp{display:block;width:250px;height:250px;margin:8px auto 0;transform:rotate(-8deg)}
+.stats{display:flex;gap:10px;margin:16px 0}
+.stats div{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.stats b{display:block;font-family:var(--serif);font-size:26px;color:var(--navy)}
+.stats span{font-size:15px;color:var(--muted)}
+.magnet{border:2px dashed var(--red);border-radius:10px;padding:16px;text-align:center;background:#fff;margin:16px 0}
+.magnet h3{color:var(--red);margin-bottom:8px}
+.given{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--navy)}
+
+/* 답장 */
+.cand{display:flex;gap:12px;align-items:flex-start}
+.cand .n{flex:0 0 42px;height:42px;border:2px solid var(--navy);border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 20px var(--serif)}
+.cand .w{font-size:15px;color:var(--muted);display:block}
+.ph{margin:10px auto 0;max-width:300px}
+.ph.two{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph img{display:block;width:100%;height:auto;border-radius:10px;border:4px solid #fff;box-shadow:0 0 0 1px var(--line);background:var(--sky-soft)}
+.ph figcaption{grid-column:1/-1;text-align:center;font-size:15px;color:var(--muted);margin-top:8px}
+.st .tb{position:relative;flex:0 0 54px;height:72px}
+.st .tb img{width:54px;height:72px;object-fit:cover;border-radius:6px;display:block;background:var(--sky-soft)}
+.st .tb b{position:absolute;left:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.cand .ci{position:relative;flex:0 0 78px}
+.cand .ci img{width:78px;height:104px;object-fit:cover;border-radius:8px;display:block;background:var(--sky-soft)}
+.cand .ci b{position:absolute;left:-6px;top:-6px;width:30px;height:30px;border-radius:6px;background:var(--navy);color:#fff;font:700 16px var(--serif);display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.hid.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hid.grid li{border-top:0;padding:0;font-size:14px;line-height:1.4}
+.hid.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px;background:var(--sky-soft)}
+.hid.grid .noimg{width:100%;aspect-ratio:3/4;border-radius:6px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin-bottom:4px}
+.hid.grid li span{font-size:13px}
+.mapcard{margin:16px 0}
+.mapcard .inner{padding:8px}
+.mapcard img{display:block;width:100%;height:auto;border-radius:4px;background:var(--sky-soft)}
+.mapcard .cap{font-size:14px;color:var(--muted);text-align:center;margin:8px 0 2px}
+details.mapbox{background:#fff;border:1px solid var(--line);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+details.mapbox summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:700;color:var(--navy)}
+details.mapbox summary::-webkit-details-marker{display:none}
+details.mapbox summary::after{content:'펼치기';font-size:14px;font-weight:700;color:var(--red)}
+details.mapbox[open] summary::after{content:'접기'}
+details.mapbox img{display:block;width:100%;height:auto;border-top:1px solid var(--line)}
+footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="airmail" aria-hidden="true"></div>
+<header class="bar"><div class="in">
+  <a class="brand" href="#home">다림의 편지</a>
+  <a class="prog" id="hdrProg" href="#map">배달 가방 0/9</a>
+</div></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<noscript><p style="padding:16px">이 페이지는 자바스크립트가 필요해요.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'darim-letter.v1';
+  var S = CONFIG.STATIONS;
+  var params = new URLSearchParams(location.search);
+  var DEMO = params.get('demo'); // 시연용(기기에 저장 안 함): ?demo=1 편지 4통+도착, ?demo=2 편지 1통+도착, ?demo=9 전부 열림+도착
+
+  /* ---------- 상태 (localStorage, 실패해도 메모리로 동작) ---------- */
+  function blank() { return { opened: {}, tries: {}, arrivedAt: null, magnetAt: null }; }
+  var state = blank();
+  if (DEMO) {
+    var t = Date.now();
+    var ids = DEMO === '2' ? [1] : DEMO === '9' ? S.map(function (s) { return s.id; }) : [1, 2, 5, 8];
+    ids.forEach(function (i, n) { state.opened['s' + i] = t - (ids.length - n) * 600000; });
+    state.arrivedAt = t;
+  } else {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          state.opened = p.opened || {}; state.tries = p.tries || {};
+          state.arrivedAt = p.arrivedAt || null; state.magnetAt = p.magnetAt || null;
+        }
+      }
+    } catch (e) {}
+  }
+  function save() {
+    if (DEMO) return; // 시연 모드는 기기에 저장하지 않음
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function openedCount() { return S.filter(function (s) { return state.opened['s' + s.id]; }).length; }
+  function track(ev, d) { try { CONFIG.track(ev, d); } catch (e) {} }
+
+  /* ---------- 유틸 ---------- */
+  function norm(v) {
+    return String(v || '').normalize('NFC').toLowerCase()
+      .replace(/[\s​.,!?~·ㆍ'"‘’“”\-_()\[\]]/g, '');
+  }
+  function match(v, list) {
+    var n = norm(v); if (!n) return false;
+    return list.some(function (a) { return norm(a) === n; });
+  }
+  function fmt(ts) {
+    var d = new Date(ts), p = function (x) { return (x < 10 ? '0' : '') + x; };
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var $app = document.getElementById('app');
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  /* ---------- 그림 ---------- */
+  function mailbox(num, color, w) {
+    // 단순화한 그림 우체통 (실사진 대체). 캐릭터 색은 목도리 띠·번호판 테두리로 힌트.
+    return '<svg class="' + (w || 'illu') + '" viewBox="0 0 160 220" role="img" aria-label="' + num + '번 그림 우체통 일러스트">' +
+      '<rect x="20" y="206" width="120" height="8" rx="4" fill="#1F2A44" opacity=".18"/>' +
+      '<rect x="66" y="168" width="28" height="40" fill="#1F2A44"/>' +
+      '<path d="M28 70 Q28 22 80 22 Q132 22 132 70 L132 172 Q132 176 128 176 L32 176 Q28 176 28 172 Z" fill="#C8102E"/>' +
+      '<path d="M28 70 Q28 22 80 22 Q132 22 132 70" fill="none" stroke="#1F2A44" stroke-width="3"/>' +
+      '<rect x="46" y="60" width="68" height="9" rx="4.5" fill="#1F2A44"/>' +
+      '<rect x="28" y="86" width="104" height="14" fill="' + color + '"/>' +
+      '<rect x="28" y="86" width="104" height="14" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="6 4" opacity=".7"/>' +
+      '<rect x="50" y="112" width="60" height="46" rx="6" fill="#fff" stroke="' + color + '" stroke-width="4"/>' +
+      '<text x="80" y="146" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="700" font-size="30" fill="#1F2A44">' + num + '</text>' +
+      '</svg>';
+  }
+  function stampSvg(dateStr) {
+    return '<svg class="stamp" viewBox="0 0 250 250" role="img" aria-label="배달 완료 소인">' +
+      '<defs><path id="arcT" d="M45 125 A80 80 0 0 1 205 125"/><path id="arcB" d="M38 125 A87 87 0 0 0 212 125"/></defs>' +
+      '<g fill="none" stroke="#C8102E"><circle cx="125" cy="125" r="115" stroke-width="6"/><circle cx="125" cy="125" r="100" stroke-width="2"/></g>' +
+      '<text font-family="Noto Sans KR,sans-serif" font-size="15" font-weight="700" fill="#C8102E" letter-spacing="3"><textPath href="#arcT" startOffset="50%" text-anchor="middle">군산 우체국거리</textPath></text>' +
+      '<text font-family="Noto Sans KR,sans-serif" font-size="14" font-weight="700" fill="#C8102E" letter-spacing="1"><textPath href="#arcB" startOffset="50%" text-anchor="middle">' + esc(dateStr) + '</textPath></text>' +
+      '<line x1="40" y1="100" x2="210" y2="100" stroke="#C8102E" stroke-width="2"/><line x1="40" y1="152" x2="210" y2="152" stroke="#C8102E" stroke-width="2"/>' +
+      '<text x="125" y="138" text-anchor="middle" font-family="Noto Serif KR,serif" font-size="36" font-weight="700" fill="#C8102E">배달 완료</text>' +
+      '</svg>';
+  }
+
+  function photosOf(id, name) {
+    var p = (CONFIG.PHOTOS || {})['s' + id];
+    if (!p || !p.length) return '';
+    return '<figure class="ph' + (p.length > 1 ? ' two' : '') + '">' +
+      p.map(function (src, i) { return '<img src="' + esc(src) + '" alt="' + esc(name) + ' 우체통 사진' + (p.length > 1 ? ' ' + (i + 1) : '') + '" loading="lazy">'; }).join('') +
+      '<figcaption>사진 속 우체통을 찾아, 그 앞에서 단서를 입력하세요</figcaption></figure>';
+  }
+
+  function mapImg() {
+    return CONFIG.MAP_IMG ? '<img src="' + esc(CONFIG.MAP_IMG) + '" alt="우체국거리 배달 지도: 이성당에서 중앙로를 따라 군산우체국, 우체통거리 1길을 따라 내려가 홍보관을 지나 군산시민예술촌까지 가는 길" loading="lazy">' : '';
+  }
+
+  /* ---------- 화면 ---------- */
+  function vHome() {
+    return '<p class="eyebrow">배달부 임명장</p>' +
+      '<div class="env-card"><div class="inner">' +
+      '<div class="cert-title"><h1 tabindex="-1">다림의 편지</h1></div>' +
+      '<p class="story">그해 여름, 사진관 주인은 끝내 편지를 부치지 못했습니다.</p>' +
+      '<p class="story">이번 겨울, 우체국거리의 우체통들도 저마다 못다 한 말을 품고 서 있어요.</p>' +
+      '<p class="story" style="margin-bottom:0"><b>배달부가 되어 주실래요?</b></p>' +
+      '</div></div>' +
+      '<a class="btn" href="#map">배달 시작</a>' +
+      '<ul class="rules" aria-label="안내">' +
+      '<li><b>1</b><span>우체통에 편지를 넣거나 무엇을 붙이지 마세요. 그림을 보고 단서만 찾아요.</span></li>' +
+      '<li><b>2</b><span>정거장 순서는 자유예요. 마음 가는 우체통부터 들러 주세요.</span></li>' +
+      '<li><b>3</b><span>마지막 배달지는 <b style="display:inline;background:none;color:inherit;font-size:inherit">군산시민예술촌 1층</b>이에요. (' + esc(CONFIG.HOURS) + ') 마지막에 입력할 <b style="display:inline;background:none;color:inherit;font-size:inherit">도착 코드</b>는 거리에는 없고, 예술촌 1층 우편함 옆 포스터에만 있어요.</span></li>' +
+      '</ul>' +
+      (CONFIG.MAP_IMG ? '<h2>배달 지도</h2><div class="env-card mapcard"><div class="inner">' + mapImg() + '<p class="cap">약도예요. 실제 거리와 모양은 조금 달라요.</p></div></div>' +
+        '<a class="btn" href="#map">배달 시작</a>' : '') +
+      '<footer class="f">이 페이지는 이름·연락처 등 개인정보를 저장하거나 보내지 않아요.<br>진행 상황은 이 휴대폰 브라우저에만 남아요.</footer>';
+  }
+
+  function vMap() {
+    var n = openedCount(), dots = '';
+    S.forEach(function (s) { dots += '<span class="' + (state.opened['s' + s.id] ? 'on' : '') + '"></span>'; });
+    var list = S.map(function (s) {
+      var o = !!state.opened['s' + s.id];
+      return '<li><a class="st" href="#s' + s.id + '" style="--c:' + s.color + '">' +
+        (((CONFIG.PHOTOS || {})['s' + s.id] || [])[0] ? '<span class="tb"><img src="' + esc(CONFIG.PHOTOS['s' + s.id][0]) + '" alt="" loading="lazy"><b>' + s.id + '</b></span>' : '<span class="num">' + s.id + '</span>') + '<span class="txt"><span class="nm">' + esc(s.name) + '</span><span class="pl">' + esc(s.place) + '</span></span>' +
+        '<span class="chip ' + (o ? 'open' : '') + '">' + (o ? '열림' : '잠김') + '</span></a></li>';
+    }).join('');
+    var clues = CONFIG.CLUES.map(function (c) {
+      var lock = c.afterArrival && !state.arrivedAt;
+      return '<li class="' + (lock ? 'locked' : '') + '"><span class="k">' + c.no + '</span><span>' + (lock ? '예술촌 1층에서 도착 코드를 넣으면 열려요' : esc(c.text)) + '</span></li>';
+    }).join('');
+    var hid = CONFIG.HIDDEN.map(function (h, i) {
+      var src = (CONFIG.HIDDEN_PHOTOS || [])[i];
+      return '<li>' + (src ? '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진" loading="lazy">' : '<span class="noimg">사진 없음</span>') + esc(h.name) + '<span>' + esc(h.where) + '</span></li>';
+    }).join('');
+    return '<p class="eyebrow">배달 가방</p><h1 tabindex="-1" class="sr">배달 가방</h1>' +
+      '<div class="progress"><span class="big">' + n + '/' + S.length + '</span><span>배달</span></div>' +
+      '<div class="dots" aria-hidden="true">' + dots + '</div>' +
+      '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
+      (CONFIG.MAP_IMG ? '<details class="mapbox"><summary>배달 지도</summary>' + mapImg() + '</details>' : '') +
+      '<ul class="st-list">' + list + '</ul>' +
+      '<h2>정원을 찾아 주세요</h2>' +
+      '<div class="env-card"><div class="inner"><p style="margin-bottom:4px">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p><ul class="clues">' + clues + '</ul>' +
+      '<a class="btn ghost" href="#reply" style="margin-top:14px">정원에게 답장하기</a></div></div>' +
+      '<h2>숨은 우체통 ' + CONFIG.HIDDEN.length + '개</h2>' +
+      '<p class="muted" style="font-size:16px">찾으면 사진을 찍어 예술촌에서 보여 주세요.</p>' +
+      '<div class="card"><ul class="hid grid">' + hid + '</ul></div>' +
+      '<h2>마지막 배달지</h2>' +
+      '<div class="env-card"><div class="inner"><p style="margin:0"><b>군산시민예술촌 1층</b>에 도착하면, 4칸 우편함 옆 포스터에서 <b>도착 코드</b>를 찾아 입력하세요.</p>' +
+      '<p class="muted" style="margin:8px 0 0;font-size:15px">도착 코드는 거리나 온라인에는 없어요. 예술촌 안에서만 볼 수 있어요. (' + esc(CONFIG.HOURS) + ')</p></div></div>' +
+      '<a class="btn navy" href="#arrive" style="margin-top:12px">예술촌 도착 · 코드 입력</a>';
+  }
+
+  function letterHTML(s, animate) {
+    var ls = s.letters.map(function (L) {
+      return '<article class="letter"><div class="paper">' +
+        '<p class="to">' + esc(L.to) + '</p>' +
+        L.body.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') +
+        '<p class="sign">— ' + esc(L.sign) + '</p>' +
+        (L.ps ? '<p class="ps">' + esc(L.ps) + '</p>' : '') +
+        '</div></article>';
+    }).join('');
+    var next = nextStation(s.id);
+    return '<div class="' + (animate ? 'letter-in' : '') + '" id="letterBox">' + ls +
+      '<p class="ask">이 편지를 예술촌까지 가져다주실래요?</p>' +
+      (s.note ? '<p class="note">' + esc(s.note) + '</p>' : '') +
+      '<div class="stack" style="margin-top:16px"><a class="btn navy" href="#map">배달 가방에 넣기</a>' +
+      (next ? '<a class="btn ghost" href="#s' + next + '">다음 잠긴 정거장 ' + next + '번 보기</a>' : '<a class="btn" href="#arrive">예술촌으로 가기</a>') +
+      '</div></div>';
+  }
+  function nextStation(id) {
+    for (var k = 1; k <= S.length; k++) {
+      var c = ((id - 1 + k) % S.length) + 1;
+      if (!state.opened['s' + c]) return c;
+    }
+    return null;
+  }
+
+  function vStation(id) {
+    var s = S[id - 1];
+    var head = (photosOf(s.id, s.name) || mailbox(s.id, s.color)) +
+      '<div class="st-head"><p class="eyebrow" style="margin-top:4px">정거장 ' + s.id + '</p><h1 tabindex="-1">' + esc(s.name) + '</h1><p class="where">' + esc(s.place) + '</p></div>';
+    if (state.opened['s' + s.id]) return head + letterHTML(s, false);
+    var tries = state.tries['s' + s.id] || 0;
+    return head +
+      '<div id="lockBox"><form class="card" id="qf" autocomplete="off" novalidate style="margin-top:18px">' +
+      '<label class="q" for="ans">' + esc(s.q) + '</label>' +
+      '<input class="ans" id="ans" name="ans" type="text" inputmode="text" enterkeyhint="done" placeholder="그림 속 단서를 입력" autocapitalize="off" spellcheck="false">' +
+      '<div class="msg ' + (tries >= 2 ? 'hint' : '') + '" id="msg" role="status">' + (tries >= 2 ? '살짝 힌트: ' + esc(s.hint) : '') + '</div>' +
+      '<button class="btn" type="submit">편지 열기</button>' +
+      '</form>' +
+      '<div class="nav-st"><a class="btn ghost" href="#map">배달 가방</a></div></div>';
+  }
+
+  function vArrive() {
+    if (state.arrivedAt) {
+      return '<p class="eyebrow">예술촌 도착</p><h1 tabindex="-1">이미 도착했어요</h1><p style="margin-top:12px">' + fmt(state.arrivedAt) + '에 도착 확인을 마쳤어요.</p>' +
+        '<a class="btn" href="#done">배달 완료 화면 보기</a>';
+    }
+    return '<p class="eyebrow">마지막 배달지</p><h1 tabindex="-1">군산시민예술촌 도착</h1>' +
+      '<p style="margin-top:12px">' + esc(CONFIG.HOURS) + '</p>' +
+      '<div class="note">도착 코드는 <b>예술촌 1층 4칸 우편함 옆 포스터</b>에 적혀 있어요. 거리나 온라인에는 없으니, 예술촌 안에 들어와서 확인해 주세요.</div>' +
+      '<form class="card" id="af" autocomplete="off" novalidate style="margin-top:16px">' +
+      '<label class="q" for="code">예술촌 1층 우편함 옆 포스터의 도착 코드를 입력하세요</label>' +
+      '<input class="ans" id="code" type="text" enterkeyhint="done" placeholder="도착 코드" autocapitalize="off" spellcheck="false">' +
+      '<div class="msg" id="msg" role="status"></div>' +
+      '<button class="btn" type="submit">도착 확인</button></form>' +
+      '<a class="btn ghost" href="#map">배달 가방</a>';
+  }
+
+  function vDone() {
+    if (!state.arrivedAt) {
+      return '<p class="eyebrow">배달 완료</p><h1 tabindex="-1">아직 도착 전이에요</h1><p style="margin-top:12px">예술촌 1층에서 도착 코드를 먼저 입력해 주세요.</p><a class="btn" href="#arrive">도착 코드 입력</a>';
+    }
+    var n = openedCount(), need = CONFIG.MIN_LETTERS_FOR_MAGNET, box;
+    if (n >= need) {
+      box = state.magnetAt
+        ? '<div class="magnet"><p class="given">지급 완료</p><p class="muted" style="margin:0">' + fmt(state.magnetAt) + ' · 이 기기는 이미 받았어요</p></div>'
+        : '<div class="magnet"><h3>기념 마그넷 받기</h3><p style="font-size:16px">이 화면을 예술촌 직원에게 보여 주세요.</p>' +
+          '<button class="btn navy" id="staffBtn" type="button">직원 확인</button><p class="muted" id="staffMsg" style="font-size:15px;margin:8px 0 0">직원이 직접 눌러 주세요.</p></div>';
+    } else {
+      box = '<div class="magnet"><h3>편지 ' + (need - n) + '통만 더!</h3><p style="margin:0;font-size:16px">기념 마그넷은 편지 ' + need + '통 이상 배달하면 받을 수 있어요. 거리로 돌아가 편지를 더 열어 오세요.</p></div>' +
+        '<a class="btn ghost" href="#map">배달 가방 보기</a>';
+    }
+    return '<h1 tabindex="-1" class="sr">배달 완료</h1>' + stampSvg(fmt(state.arrivedAt)) +
+      '<div class="stats"><div><b>' + n + '통</b><span>배달한 편지</span></div><div><b style="font-size:18px;line-height:1.9">' + fmt(state.arrivedAt) + '</b><span>도착</span></div></div>' +
+      box + '<a class="btn" href="#reply" style="margin-top:12px">정원에게 답장하기</a>';
+  }
+
+  function vReply() {
+    var c = CONFIG.CANDIDATES.map(function (x) {
+      var cp = (CONFIG.CANDIDATE_PHOTOS || {})[x.no];
+      return '<div class="card cand">' + (cp ? '<span class="ci"><img src="' + esc(cp) + '" alt="' + esc(x.name) + ' 우체통 사진" loading="lazy"><b>' + x.no + '</b></span>' : '<span class="n">' + x.no + '</span>') + '<div><h3>' + esc(x.name) + '</h3><span class="w">' + esc(x.where) + '</span><p style="margin:4px 0 0;font-size:16px">' + esc(x.desc) + '</p></div></div>';
+    }).join('');
+    var form = CONFIG.FORM_URL
+      ? '<a class="btn" id="formBtn" href="' + esc(CONFIG.FORM_URL) + '" target="_blank" rel="noopener">추첨 응모하기</a>'
+      : '<button class="btn" type="button" disabled>추첨 응모하기 (준비 중)</button>';
+    return '<p class="eyebrow">정원에게 답장</p><h1 tabindex="-1">정원은 누구일까요?</h1>' +
+      '<p style="margin-top:12px">사진관 주인 정원을 닮은 후보는 넷이에요. 배달 가방의 힌트를 맞춰 보세요.</p>' + c +
+      '<div class="env-card"><div class="inner"><p style="margin:0">예술촌의 편지지에 답장을 써서, <b>정원이라고 생각하는 칸</b>에 넣으세요.</p><p class="muted" style="margin:8px 0 0;font-size:15px">정답은 1월 19일에 공개해요.</p></div></div>' +
+      form + '<a class="btn ghost" href="#map" style="margin-top:10px">배달 가방</a>';
+  }
+
+  /* ---------- 라우터 ---------- */
+  var firstRender = true;
+  var ROUTES = { home: 1, map: 1, arrive: 1, done: 1, reply: 1 };
+  function route() {
+    var h = (location.hash || '#home').slice(1);
+    var m = /^s([1-9])$/.exec(h);
+    var html;
+    if (m && S[+m[1] - 1]) html = vStation(+m[1]);
+    else if (ROUTES[h]) html = { home: vHome, map: vMap, arrive: vArrive, done: vDone, reply: vReply }[h]();
+    else { h = 'home'; html = vHome(); }
+    $app.innerHTML = html;
+    document.getElementById('hdrProg').textContent = '배달 가방 ' + openedCount() + '/' + S.length;
+    window.scrollTo(0, 0);
+    var t = $app.querySelector('h1'); if (t && !firstRender) { try { t.focus({ preventScroll: true }); } catch (e) {} }
+    bind(h, m ? +m[1] : null);
+    track('page_view', { screen: h });
+    firstRender = false;
+  }
+
+  function bind(h, sid) {
+    if (sid) {
+      var f = document.getElementById('qf'); if (!f) return;
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var s = S[sid - 1], v = document.getElementById('ans').value, msg = document.getElementById('msg');
+        if (!norm(v)) { msg.className = 'msg err'; msg.textContent = '그림 속 단서를 입력해 주세요.'; return; }
+        if (match(v, s.answers)) {
+          state.opened['s' + sid] = Date.now(); save();
+          track('letter_open', { station: sid });
+          document.getElementById('hdrProg').textContent = '배달 가방 ' + openedCount() + '/' + S.length;
+          var box = document.getElementById('lockBox');
+          if (reduce) { box.outerHTML = letterHTML(s, false); return; }
+          box.innerHTML = '<div class="envelope opening" aria-hidden="true"><div class="body"></div><div class="flap"></div><div class="seal"></div></div><p class="sr">편지가 열립니다</p>';
+          setTimeout(function () { var b = document.getElementById('lockBox'); if (b) b.outerHTML = letterHTML(s, true); }, 850);
+        } else {
+          var k = 's' + sid; state.tries[k] = (state.tries[k] || 0) + 1; save();
+          track('wrong_answer', { station: sid, tries: state.tries[k] });
+          if (state.tries[k] >= 2) { msg.className = 'msg hint'; msg.textContent = '살짝 힌트: ' + s.hint; }
+          else { msg.className = 'msg err'; msg.textContent = '음, 그림을 한 번 더 천천히 볼까요?'; }
+        }
+      });
+      return;
+    }
+    if (h === 'arrive') {
+      var af = document.getElementById('af'); if (!af) return;
+      af.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = document.getElementById('code').value, msg = document.getElementById('msg');
+        if (match(v, CONFIG.ARRIVAL_CODES)) {
+          state.arrivedAt = Date.now(); save();
+          track('arrive', { letters: openedCount() });
+          location.hash = '#done';
+        } else {
+          msg.className = 'msg err'; msg.textContent = '코드가 맞지 않아요. 우편함 옆 포스터의 글자를 그대로 적어 주세요.';
+        }
+      });
+    }
+    if (h === 'done') {
+      var b = document.getElementById('staffBtn'); if (!b) return;
+      var armed = false;
+      b.addEventListener('click', function () {
+        if (!armed) { armed = true; b.textContent = '한 번 더 누르면 지급 완료'; document.getElementById('staffMsg').textContent = '직원 확인용이에요. 지급 후에는 이 기기에서 다시 받을 수 없어요.'; return; }
+        state.magnetAt = Date.now(); save();
+        track('magnet_given', { letters: openedCount() });
+        route();
+      });
+    }
+    if (h === 'reply') {
+      var fb = document.getElementById('formBtn');
+      if (fb) fb.addEventListener('click', function () { track('form_click'); });
+    }
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
