@@ -15,9 +15,11 @@ var CONFIG = {
   // 예술촌 1층 포스터에 적힌 도착 코드. 여러 개 넣을 수 있음(띄어쓰기·대소문자 무시).
   ARRIVAL_CODES: ['그해겨울'],
   // 추첨 응모 폼 주소(구글폼 등). 비워 두면 '준비 중'으로 표시.
-  FORM_URL: '',
+  FORM_URL: 'https://docs.google.com/forms/d/e/1FAIpQLScVDoIycjU-FJsFmVaPcxG1jHk1GtejsQYBpRT5Vn6L-UNXsw/viewform',
+  // 폼에 자동으로 채워 넘길 항목 (구글폼 미리 채우기 entry 번호)
+  FORM_PREFILL: { letters: 'entry.92226913', hidden: 'entry.1617115201' },
   // 군산시민예술촌 운영시간 문구
-  HOURS: '운영시간 확인 중',
+  HOURS: '화~토 10:00~22:00 · 일·월 휴무 · 12/25 휴무',
   // 기념 마그넷 지급에 필요한 편지 수
   MIN_LETTERS_FOR_MAGNET: 3,
 
@@ -490,6 +492,20 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
     return CONFIG.MAP_IMG ? '<img src="' + esc(CONFIG.MAP_IMG) + '" alt="우체국거리 배달 지도: 이성당에서 중앙로를 따라 군산우체국, 우체통거리 1길을 따라 내려가 홍보관을 지나 군산시민예술촌까지 가는 길" loading="lazy">' : '';
   }
 
+  function formLink() {
+    if (!CONFIG.FORM_URL) return '';
+    var q = [], f = CONFIG.FORM_PREFILL || {};
+    if (f.letters) q.push(f.letters + '=' + openedCount());
+    if (f.hidden) q.push(f.hidden + '=' + hiddenCount());
+    return CONFIG.FORM_URL + (q.length ? '?usp=pp_url&' + q.join('&') : '');
+  }
+  function mobileEntry() {
+    if (!CONFIG.FORM_URL) return '<button class="btn" type="button" disabled>모바일 응모 (준비 중)</button>';
+    if (!state.arrivedAt) return '<p class="note">모바일 응모 버튼은 예술촌 1층에서 도착 코드를 넣으면 열려요.</p><a class="btn ghost" href="#arrive">도착 코드 입력</a>';
+    return '<a class="btn" id="formBtn" href="' + esc(formLink()) + '" target="_blank" rel="noopener">모바일로 응모하기</a>' +
+      '<p class="muted" style="font-size:14px;margin:8px 0 0">폼에서 도착 코드를 한 번 더 입력해요. 종이 응모와 합쳐 휴대폰 번호당 한 번만 인정돼요.</p>';
+  }
+
   /* ---------- 화면 ---------- */
   function vHome() {
     return '<p class="eyebrow">배달부 임명장</p>' +
@@ -643,7 +659,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
     }
     return '<h1 tabindex="-1" class="sr">배달 완료</h1>' + stampSvg(fmt(state.arrivedAt)) +
       '<div class="stats"><div><b>' + n + '통</b><span>배달한 편지</span></div><div><b>' + hiddenCount() + '개</b><span>숨은 이야기</span></div><div><b style="font-size:16px;line-height:2.1">' + fmt(state.arrivedAt) + '</b><span>도착</span></div></div>' +
-      box + '<a class="btn" href="#reply" style="margin-top:12px">정원에게 답장하기</a>';
+      box + '<a class="btn navy" href="#reply" style="margin-top:12px">정원에게 답장 · 응모하기</a>';
   }
 
   function vReply() {
@@ -651,12 +667,12 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       var cp = (CONFIG.CANDIDATE_PHOTOS || {})[x.no];
       return '<div class="card cand">' + (cp ? '<span class="ci"><img src="' + esc(cp) + '" alt="' + esc(x.name) + ' 우체통 사진" loading="lazy"><b>' + x.no + '</b></span>' : '<span class="n">' + x.no + '</span>') + '<div><h3>' + esc(x.name) + '</h3><span class="w">' + esc(x.where) + '</span><p style="margin:4px 0 0;font-size:16px">' + esc(x.desc) + '</p></div></div>';
     }).join('');
-    var form = CONFIG.FORM_URL
-      ? '<a class="btn" id="formBtn" href="' + esc(CONFIG.FORM_URL) + '" target="_blank" rel="noopener">추첨 응모하기</a>'
-      : '<button class="btn" type="button" disabled>추첨 응모하기 (준비 중)</button>';
+    var form = '<h2>응모는 두 가지 중 편한 방법으로</h2>' +
+      '<div class="card"><h3>종이로 응모</h3><p style="margin:6px 0 0;font-size:16px">예술촌 1층 편지지에 답장을 쓰고, 아래 응모권에 휴대폰 번호와 동의를 적어 <b>정원이라고 생각하는 칸</b>에 넣으면 끝이에요.</p></div>' +
+      '<div class="card"><h3>모바일로 응모</h3><p style="margin:6px 0 10px;font-size:16px">예술촌 안 포스터의 도착 코드를 보고 폰으로 응모해요.</p>' + mobileEntry() + '</div>';
     return '<p class="eyebrow">정원에게 답장</p><h1 tabindex="-1">정원은 누구일까요?</h1>' +
       '<p style="margin-top:12px">사진관 주인 정원을 닮은 후보는 넷이에요. 배달 가방의 힌트를 맞춰 보세요.</p>' + c +
-      '<div class="env-card"><div class="inner"><p style="margin:0">예술촌의 편지지에 답장을 써서, <b>정원이라고 생각하는 칸</b>에 넣으세요.</p><p class="muted" style="margin:8px 0 0;font-size:15px">정답은 1월 19일에 공개해요.</p></div></div>' +
+      '<div class="env-card"><div class="inner"><p style="margin:0">정답은 <b>1월 19일</b>에 공개하고, 정답을 맞힌 분 중 추첨해 기프티콘을 보내 드려요.</p><p class="muted" style="margin:8px 0 0;font-size:15px">숨은 이야기를 3개 이상 찾으면 추첨 기회가 한 번 더 생겨요.</p></div></div>' +
       form + '<a class="btn ghost" href="#map" style="margin-top:10px">배달 가방</a>';
   }
 
