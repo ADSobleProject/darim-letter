@@ -536,7 +536,7 @@ details.dl-completed summary::after {
     return '<svg class="stamp" viewBox="0 0 250 250" role="img" aria-label="배달 완료 소인">' +
       '<defs><path id="arcT" d="M45 125 A80 80 0 0 1 205 125"/><path id="arcB" d="M38 125 A87 87 0 0 0 212 125"/></defs>' +
       '<g fill="none" stroke="#C8102E"><circle cx="125" cy="125" r="115" stroke-width="6"/><circle cx="125" cy="125" r="100" stroke-width="2"/></g>' +
-      '<text font-family="Noto Sans KR,sans-serif" font-size="15" font-weight="700" fill="#C8102E" letter-spacing="3"><textPath href="#arcT" startOffset="50%" text-anchor="middle">군산 우체국거리</textPath></text>' +
+      '<text font-family="Noto Sans KR,sans-serif" font-size="15" font-weight="700" fill="#C8102E" letter-spacing="3"><textPath href="#arcT" startOffset="50%" text-anchor="middle">군산 우체통거리</textPath></text>' +
       '<text font-family="Noto Sans KR,sans-serif" font-size="14" font-weight="700" fill="#C8102E" letter-spacing="1"><textPath href="#arcB" startOffset="50%" text-anchor="middle">' + esc(dateStr) + '</textPath></text>' +
       '<line x1="40" y1="100" x2="210" y2="100" stroke="#C8102E" stroke-width="2"/><line x1="40" y1="152" x2="210" y2="152" stroke="#C8102E" stroke-width="2"/>' +
       '<text x="125" y="138" text-anchor="middle" font-family="Noto Serif KR,serif" font-size="36" font-weight="700" fill="#C8102E">배달 완료</text>' +
@@ -552,7 +552,7 @@ details.dl-completed summary::after {
   }
 
   function mapImg() {
-    return CONFIG.MAP_IMG ? '<img src="' + esc(CONFIG.MAP_IMG) + '" alt="우체국거리 배달 지도: 이성당에서 중앙로를 따라 군산우체국, 우체통거리 1길을 따라 내려가 홍보관을 지나 군산시민예술촌까지 가는 길" loading="lazy">' : '';
+    return CONFIG.MAP_IMG ? '<img src="' + esc(CONFIG.MAP_IMG) + '" alt="우체통거리 배달 지도: 이성당에서 중앙로를 따라 군산우체국, 우체통거리 1길을 따라 내려가 홍보관을 지나 군산시민예술촌까지 가는 길" loading="lazy">' : '';
   }
 
   function formLink() {
@@ -591,7 +591,7 @@ details.dl-completed summary::after {
     var started = openedCount() || hiddenCount() || state.arrivedAt || Object.keys(state.tries).length;
     return '<section class="dl-hero' + (play ? ' is-opening' : '') + '" aria-label="다림의 편지">' +
       '<div class="dl-stage"><div class="dl-paper"><div class="dl-top"><div class="dl-face"><p class="dl-kicker">A LETTER FOR YOU</p><h1 tabindex="-1">다림의 편지</h1><p>그해 여름, 사진관 주인은<br>끝내 편지를 부치지 못했습니다.</p></div><div class="dl-face dl-reverse" aria-hidden="true"></div></div>' +
-      '<div class="dl-bottom"><p>이번 겨울, 우체국거리의 우체통들도<br>저마다 못다 한 말을 품고 서 있어요.</p><strong class="dl-ending">배달부가 되어 주실래요?</strong><div class="dl-rule" aria-hidden="true"></div></div></div>' +
+      '<div class="dl-bottom"><p>이번 겨울, 우체통거리의 우체통들도<br>저마다 못다 한 말을 품고 서 있어요.</p><strong class="dl-ending">배달부가 되어 주실래요?</strong><div class="dl-rule" aria-hidden="true"></div></div></div>' +
       '<div aria-hidden="true">' + envelopeParts() + '<p class="dl-opening-note">당신에게 편지가 도착했습니다.</p></div></div>' +
       '<a class="btn dl-start" href="#map">' + (started ? '이어서 배달하기' : '편지 배달 시작하기') + ' →</a><p class="dl-sub">군산 우체통거리에서 시작되는 이야기</p></section>';
   }
