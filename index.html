@@ -25,13 +25,13 @@ var CONFIG = {
 
   // 우체통 사진 (img 폴더). 작가·관리기관 동의 전에는 외부 공개 금지. 비우면 그림 일러스트로 대체.
   PHOTOS: {
-    s1: ['img/s1.jpg'], s2: ['img/s2.jpg'], s3: ['img/s3a.jpg', 'img/s3b.jpg'], s4: ['img/s4.jpg'],
-    s5: ['img/s5.jpg'], s6: ['img/s6.jpg'], s7: ['img/s7.jpg'], s8: ['img/s8.jpg'], s9: ['img/s9.jpg']
+    s1: ['s1.jpg'], s2: ['s2.jpg'], s3: ['s3a.jpg', 's3b.jpg'], s4: ['s4.jpg'],
+    s5: ['s5.jpg'], s6: ['s6.jpg'], s7: ['s7.jpg'], s8: ['s8.jpg'], s9: ['s9.jpg']
   },
   // 배달 지도(약도) 이미지. 비우면 지도 영역을 숨김.
-  MAP_IMG: 'img/map.jpg',
-  CANDIDATE_PHOTOS: { 1: 'img/s7.jpg', 2: 'img/c2.jpg', 3: 'img/s2.jpg', 4: 'img/h5.jpg' },
-  HIDDEN_PHOTOS: ['img/h1.jpg', 'img/h2.jpg', 'img/h3.jpg', 'img/h4.jpg', 'img/h5.jpg', 'img/h6.jpg', ['img/h7.jpg', 'img/h7b.jpg']],
+  MAP_IMG: 'map.jpg',
+  CANDIDATE_PHOTOS: { 1: 's7.jpg', 2: 'c2.jpg', 3: 's2.jpg', 4: 'h5.jpg' },
+  HIDDEN_PHOTOS: ['h1.jpg', 'h2.jpg', 'h3.jpg', 'h4.jpg', 'h5.jpg', 'h6.jpg', ['h7.jpg', 'h7b.jpg']],
 
   // 정거장 9곳. answers는 띄어쓰기·대소문자·문장부호를 무시하고 비교함.
   STATIONS: [
@@ -388,6 +388,69 @@ details.mapbox img{display:block;width:100%;height:auto;border-top:1px solid var
 .hid.grid .hs.on{background:var(--red);color:#fff}
 footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* DARIM_V2_UPGRADE — opening and UI */
+.dl-hero{margin:20px 0 16px;position:relative;isolation:isolate}
+.dl-stage{position:relative;isolation:isolate;overflow:hidden;padding:12px 5px 12px;perspective:1000px}
+.dl-paper{position:relative;z-index:7;display:grid;grid-template-rows:1fr 1fr;width:min(100%,350px);margin:auto;transform-origin:center;perspective:900px;font-family:var(--serif);text-align:center}
+.dl-top{position:relative;z-index:2;transform-origin:bottom center;transform-style:preserve-3d}
+.dl-face,.dl-bottom{border:1px solid #d5c6aa;background:#fffdf7;padding:20px 12px;min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.dl-face{border-radius:4px 4px 0 0;border-bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;height:100%}
+.dl-face.dl-reverse{position:absolute;inset:0;transform:rotateX(180deg);background:#f7efdf;border:1px solid #d5c6aa;padding:10px}
+.dl-reverse:after{content:'';display:block;border:1px solid #ded0b8;width:100%;height:100%}
+.dl-bottom{border-top:1px dashed #e1d7c4;border-radius:0 0 4px 4px;box-shadow:0 5px 14px #66523314}
+.dl-kicker{font:10px/1.4 var(--sans);letter-spacing:2px;color:#8a745a;margin:0 0 10px}
+.dl-paper h1{font-size:30px;margin:0 0 16px;letter-spacing:1px}
+.dl-paper p:not(.dl-kicker){font-size:clamp(15px,4vw,17px);line-height:1.85;margin:0;word-break:keep-all}
+.dl-ending{display:block;font-size:clamp(19px,5vw,22px);color:var(--red);font-weight:700;margin:20px 0 0}
+.dl-rule{width:30px;height:1px;background:var(--red);margin:12px auto 0}
+.dl-env-back,.dl-env-front,.dl-env-flap{position:absolute;width:min(77%,260px);left:50%;top:calc(50% + 39px);height:135px;translate:-50% 0;pointer-events:none;visibility:hidden}
+.dl-env-back{z-index:1;background:#dfcfb1;border:1px solid #b9a589;border-radius:4px;box-shadow:0 6px 13px #49361f24}
+.dl-env-front{z-index:4}.dl-env-flap{z-index:5;height:84px;transform-origin:top center;transform:scaleY(1)}
+.dl-env-front svg,.dl-env-flap svg{display:block;width:100%;height:100%}
+.dl-env-seal{position:absolute;z-index:6;left:50%;top:calc(50% + 104px);width:34px;height:34px;translate:-50% 0;display:grid;place-items:center;border-radius:50%;background:#b21e32;color:#f1d8bc;font:20px Georgia,serif;box-shadow:inset 0 0 0 3px #ffffff20,0 2px 4px #0002;visibility:hidden;pointer-events:none}
+.dl-opening-note{display:none;text-align:center;color:#86735c;font-size:14px;position:absolute;top:12px;left:0;right:0;z-index:8}
+.dl-start{margin:4px 0 0}.dl-sub{text-align:center;color:#86735c;font-size:13px;margin:10px 0 0}
+.dl-hero.is-opening .dl-paper{animation:dl-extract 1.9s ease both}
+.dl-hero.is-opening .dl-top{animation:dl-unfold .45s 1.12s cubic-bezier(.25,.7,.2,1) both}
+.dl-hero.is-opening .dl-env-back,.dl-hero.is-opening .dl-env-front{visibility:visible;animation:dl-envelope-drop .29s .94s ease-in both}
+.dl-hero.is-opening .dl-env-flap{visibility:visible;animation:dl-flap 1.9s linear both}
+.dl-hero.is-opening .dl-env-seal{visibility:visible;animation:dl-seal .15s .16s ease both}
+.dl-hero.is-opening .dl-opening-note{display:block;animation:dl-hide .2s .93s both}
+.dl-hero.is-opening .dl-bottom>*{animation:dl-show .2s 1.4s both}
+.dl-hero.is-opening .dl-start,.dl-hero.is-opening .dl-sub{animation:dl-show .23s 1.67s both}
+@keyframes dl-flap{0%,11%{transform:scaleY(1);z-index:5;opacity:1}20%{transform:scaleY(0);z-index:5;opacity:1}20.1%{z-index:1}30%,49%{transform:scaleY(-1);z-index:1;opacity:1}65%,100%{transform:translateY(135px) scaleY(-1);z-index:1;opacity:0}}
+@keyframes dl-seal{to{opacity:0;transform:scale(1.08)}}
+@keyframes dl-envelope-drop{to{transform:translateY(135px);opacity:0}}
+@keyframes dl-extract{0%,30%{transform:translateY(56px) scale(.66);z-index:2}48%{transform:translateY(-130px) scale(.66);z-index:2}48.1%,55%{transform:translateY(-130px) scale(.66);z-index:7}70%,100%{transform:translateY(0) scale(1);z-index:7}}
+@keyframes dl-unfold{from{transform:rotateX(180deg)}to{transform:rotateX(0deg)}}
+@keyframes dl-show{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+@keyframes dl-hide{to{opacity:0;visibility:hidden}}
+/* progress, rewards, and cards */
+.dl-map-title{margin:6px 0 16px}.dl-progress{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.dl-count{background:#fffdf7;border:1px solid #ded3c1;border-radius:10px;padding:14px 12px;min-width:0}
+.dl-count span{display:block;font-size:14px;color:var(--muted)}.dl-count strong{font:700 30px/1.35 var(--serif);color:var(--red);display:block;margin:5px 0 10px}.dl-count.hidden strong{color:var(--navy)}
+.dl-meter{height:7px;background:#e9dfce;border-radius:10px;overflow:hidden}.dl-meter i{display:block;height:100%;background:var(--red);border-radius:10px}.dl-count.hidden .dl-meter i{background:var(--navy)}
+.dl-reward{background:#fffdf7;border:1px solid #d5c6aa;border-left:4px solid var(--red);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}.dl-reward strong{display:block;color:var(--red)}
+.st,.cand,.card,details.mapbox{border-color:#ded3c1}.st{box-shadow:0 2px 5px #1f2a4408}.chip{font-size:12px;padding:4px 8px}.st .nm{font-size:16px}.hid.grid .hs{font-size:11px}.letter .paper{background-color:#fffdf7;background-image:repeating-linear-gradient(#fffdf7 0 33px,#e6e0d4 33px 34px)}
+.dl-done-title{text-align:center;margin:0 0 12px;color:var(--navy)}
+.dl-bagflash{animation:dl-bagflash .45s ease both}.dl-bagflash:after{content:'+1';position:absolute;right:8px;top:-13px;font:700 22px var(--serif);color:var(--red);animation:dl-plus .45s both}.dl-count{position:relative}
+@keyframes dl-bagflash{50%{transform:scale(1.035);box-shadow:0 0 0 3px #c8102e26}}@keyframes dl-plus{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.dl-found{position:relative;isolation:isolate}.dl-found:before{content:'';position:absolute;inset:-4px;border:2px solid #d3a956;border-radius:10px;pointer-events:none;animation:dl-gold .55s both;z-index:3}@keyframes dl-gold{0%{opacity:0;transform:scale(.96)}45%{opacity:1;box-shadow:0 0 18px #d3a95688}100%{opacity:0;transform:scale(1.03)}}
+.dl-stamping{animation:dl-stamp .5s cubic-bezier(.2,.65,.35,1) both}@keyframes dl-stamp{0%{opacity:0;transform:rotate(-8deg) scale(1.4)}65%{opacity:1;transform:rotate(-8deg) scale(.96)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+.dl-mini{position:relative;height:224px;max-width:260px;margin:10px auto;isolation:isolate;overflow:hidden}.dl-mini .dl-env-back,.dl-mini .dl-env-front,.dl-mini .dl-env-flap{visibility:visible;top:88px;width:85%;height:110px}.dl-mini .dl-env-flap{height:68px;animation:dl-miniflap .9s linear both}.dl-mini .dl-env-seal{visibility:visible;top:139px;animation:dl-seal .13s .08s both}.dl-mini-paper{position:absolute;left:50%;top:103px;translate:-50% 0;width:70%;height:92px;border:1px solid #d5c6aa;background:#fffdf7;z-index:2;text-align:center;padding:10px;font:700 14px var(--serif);animation:dl-minipaper .9s ease both}.dl-mini-paper span{opacity:0;animation:dl-show .2s .55s both}@keyframes dl-miniflap{0%,12%{transform:scaleY(1);z-index:5}25%{transform:scaleY(0);z-index:5}26%{z-index:1}40%,100%{transform:scaleY(-1);z-index:1}}@keyframes dl-minipaper{0%,40%{transform:translateY(0);z-index:2}90%,100%{transform:translateY(-91px);z-index:2}}
+@media(max-width:350px){.dl-face,.dl-bottom{padding:16px 8px}.dl-paper h1{font-size:26px}.dl-count{padding:12px 9px}.st{padding:10px 8px;gap:8px}.chip{padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){.dl-hero.is-opening .dl-paper,.dl-hero.is-opening .dl-top,.dl-hero.is-opening .dl-bottom>*,.dl-hero.is-opening .dl-start,.dl-hero.is-opening .dl-sub,.dl-bagflash,.dl-bagflash:after,.dl-found:before,.dl-stamping{animation:none!important}.dl-hero.is-opening .dl-env-back,.dl-hero.is-opening .dl-env-front,.dl-hero.is-opening .dl-env-flap,.dl-hero.is-opening .dl-env-seal,.dl-hero.is-opening .dl-opening-note{display:none!important}}
+details.dl-completed {
+  border-color: #C8102E;
+}
+details.dl-completed summary {
+  background: #C8102E;
+  color: #FFFFFF;
+}
+details.dl-completed summary::after {
+  color: #FFFFFF;
+}
 </style>
 </head>
 <body>
@@ -402,7 +465,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
 <script>
 (function () {
   'use strict';
-  var KEY = 'darim-letter.v1';
+  var KEY = 'darim-letter.v2';
   var S = CONFIG.STATIONS;
   var params = new URLSearchParams(location.search);
   var DEMO = params.get('demo'); // 시연용(기기에 저장 안 함): ?demo=1 편지 4통+도착, ?demo=2 편지 1통+도착, ?demo=9 전부 열림+도착
@@ -506,50 +569,78 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       '<p class="muted" style="font-size:14px;margin:8px 0 0">폼에서 도착 코드를 한 번 더 입력해요. 종이 응모와 합쳐 휴대폰 번호당 한 번만 인정돼요.</p>';
   }
 
+
+  /* DARIM_V2_UPGRADE — new presentation helpers; original state remains unchanged */
+  var introPlayed = false, pendingBag = false, pendingStamp = false;
+  var introKey = 'darim-letter.intro.v2';
+  function introShouldPlay() {
+    if (introPlayed || reduce || DEMO || openedCount() || hiddenCount() || state.arrivedAt || Object.keys(state.tries).length) return false;
+    try { if (localStorage.getItem(introKey)) return false; } catch(e) {}
+    return true;
+  }
+  function markIntroPlayed() {
+    introPlayed = true;
+    if (!DEMO) try { localStorage.setItem(introKey,'1'); } catch(e) {}
+  }
+  function envelopeParts() {
+    return '<div class="dl-env-back"></div><div class="dl-env-front"><svg viewBox="0 0 260 135" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L130 83 L260 0 V135 H0 Z" fill="#f1e5ce" stroke="#b9a589"/><path d="M0 135 L130 66 L260 135" fill="none" stroke="#c5b395" stroke-width="1.1"/></svg></div><div class="dl-env-flap"><svg viewBox="0 0 260 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H260 L130 84 Z" fill="#e9d9be" stroke="#bca98a" stroke-width="1.3"/></svg></div><div class="dl-env-seal">D</div>';
+  }
+  function heroHTML() {
+    var play = introShouldPlay();
+    if (play) markIntroPlayed();
+    var started = openedCount() || hiddenCount() || state.arrivedAt || Object.keys(state.tries).length;
+    return '<section class="dl-hero' + (play ? ' is-opening' : '') + '" aria-label="다림의 편지">' +
+      '<div class="dl-stage"><div class="dl-paper"><div class="dl-top"><div class="dl-face"><p class="dl-kicker">A LETTER FOR YOU</p><h1 tabindex="-1">다림의 편지</h1><p>그해 여름, 사진관 주인은<br>끝내 편지를 부치지 못했습니다.</p></div><div class="dl-face dl-reverse" aria-hidden="true"></div></div>' +
+      '<div class="dl-bottom"><p>이번 겨울, 우체국거리의 우체통들도<br>저마다 못다 한 말을 품고 서 있어요.</p><strong class="dl-ending">배달부가 되어 주실래요?</strong><div class="dl-rule" aria-hidden="true"></div></div></div>' +
+      '<div aria-hidden="true">' + envelopeParts() + '<p class="dl-opening-note">당신에게 편지가 도착했습니다.</p></div></div>' +
+      '<a class="btn dl-start" href="#map">' + (started ? '이어서 배달하기' : '편지 배달 시작하기') + ' →</a><p class="dl-sub">군산 우체통거리에서 시작되는 이야기</p></section>';
+  }
+  function progressHTML(n, h) {
+    function count(label, value, total, hidden) {
+      return '<div class="dl-count' + (hidden ? ' hidden' : '') + (!hidden && pendingBag ? ' dl-bagflash' : '') + '"><span>' + label + '</span><strong>' + value + ' / ' + total + '</strong><div class="dl-meter" role="progressbar" aria-label="' + label + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + value + '"><i style="width:' + (total ? 100*value/total : 0) + '%"></i></div></div>';
+    }
+    var need = CONFIG.MIN_LETTERS_FOR_MAGNET;
+    return '<div class="dl-progress">' + count('수집한 편지',n,S.length,false) + count('숨은 이야기',h,CONFIG.HIDDEN.length,true) + '</div>' +
+      '<div class="dl-reward"><strong>' + (state.magnetAt ? '기념 마그넷 지급 완료' : n >= need ? '기념 마그넷 수집 조건 달성!' : '마그넷까지 편지 ' + (need-n) + '통') + '</strong>' + (state.magnetAt ? '이 기기에서 이미 지급 확인을 마쳤어요.' : n >= need ? '예술촌 1층에서 도착 확인 후 직원에게 보여 주세요.' : '일반 편지 ' + need + '통 이상 모아 예술촌에 방문해 주세요.') + '</div>';
+  }
+function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><div class="dl-mini-paper"><span>' + esc(name) + '의 편지</span></div>' + envelopeParts() + '</div><p class="sr">편지가 열립니다</p>'; }
+
   /* ---------- 화면 ---------- */
   function vHome() {
-    return '<p class="eyebrow">배달부 임명장</p>' +
-      '<div class="env-card"><div class="inner">' +
-      '<div class="cert-title"><h1 tabindex="-1">다림의 편지</h1></div>' +
-      '<p class="story">그해 여름, 사진관 주인은 끝내 편지를 부치지 못했습니다.</p>' +
-      '<p class="story">이번 겨울, 우체국거리의 우체통들도 저마다 못다 한 말을 품고 서 있어요.</p>' +
-      '<p class="story" style="margin-bottom:0"><b>배달부가 되어 주실래요?</b></p>' +
-      '</div></div>' +
-      '<a class="btn" href="#map">배달 시작</a>' +
+    return heroHTML() +
       '<ul class="rules" aria-label="안내">' +
       '<li><b>1</b><span>우체통에 편지를 넣거나 무엇을 붙이지 마세요. 그림을 보고 단서만 찾아요.</span></li>' +
       '<li><b>2</b><span>정거장 순서는 자유예요. 마음 가는 우체통부터 들러 주세요.</span></li>' +
       '<li><b>3</b><span>마지막 배달지는 <b style="display:inline;background:none;color:inherit;font-size:inherit">군산시민예술촌 1층</b>이에요. (' + esc(CONFIG.HOURS) + ') 마지막에 입력할 <b style="display:inline;background:none;color:inherit;font-size:inherit">도착 코드</b>는 거리에는 없고, 예술촌 1층 우편함 옆 포스터에만 있어요.</span></li>' +
       '</ul>' +
       (CONFIG.MAP_IMG ? '<h2>배달 지도</h2><div class="env-card mapcard"><div class="inner">' + mapImg() + '<p class="cap">약도예요. 실제 거리와 모양은 조금 달라요.</p></div></div>' +
-        '<a class="btn" href="#map">배달 시작</a>' : '') +
+        '<a class="btn" href="#map">편지 배달 시작하기</a>' : '') +
       '<footer class="f">이 페이지는 이름·연락처 등 개인정보를 저장하거나 보내지 않아요.<br>진행 상황은 이 휴대폰 브라우저에만 남아요.</footer>';
   }
 
   function vMap() {
     var n = openedCount(), dots = '';
     S.forEach(function (s) { dots += '<span class="' + (state.opened['s' + s.id] ? 'on' : '') + '"></span>'; });
-    var list = S.map(function (s) {
+    var renderStation = function (s) {
       var o = !!state.opened['s' + s.id];
       return '<li><a class="st" href="#s' + s.id + '" style="--c:' + s.color + '">' +
         (((CONFIG.PHOTOS || {})['s' + s.id] || [])[0] ? '<span class="tb"><img src="' + esc(CONFIG.PHOTOS['s' + s.id][0]) + '" alt="" loading="lazy"><b>' + s.id + '</b></span>' : '<span class="num">' + s.id + '</span>') + '<span class="txt"><span class="nm">' + esc(s.name) + '</span><span class="pl">' + esc(s.place) + '</span></span>' +
-        '<span class="chip ' + (o ? 'open' : '') + '">' + (o ? '열림' : '잠김') + '</span></a></li>';
-    }).join('');
+        '<span class="chip ' + (o ? 'open' : '') + '">' + (o ? '수집 완료' : '배달 전') + '</span></a></li>';
+    }; var list = S.filter(function(s){return !state.opened['s'+s.id];}).map(renderStation).join(''); var completedList = S.filter(function(s){return !!state.opened['s'+s.id];}).map(renderStation).join('');
     var clues = CONFIG.CLUES.map(function (c) {
       var lock = c.afterArrival && !state.arrivedAt;
       return '<li class="' + (lock ? 'locked' : '') + '"><span class="k">' + c.no + '</span><span>' + (lock ? '예술촌 1층에서 도착 코드를 넣으면 열려요' : esc(c.text)) + '</span></li>';
     }).join('');
-    var hid = CONFIG.HIDDEN.map(function (h, i) {
+    var hid = CONFIG.HIDDEN.map(function(h,i){return i;}).filter(function(i){return CONFIG.HIDDEN[i];}).sort(function(a,b){return Number(!!state.hidden['h'+(a+1)])-Number(!!state.hidden['h'+(b+1)])||a-b;}).map(function(i){var h=CONFIG.HIDDEN[i];
       var src = hidPhotos(i)[0], found = !!state.hidden['h' + (i + 1)];
       return '<li><a class="hl" href="#h' + (i + 1) + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진" loading="lazy">' : '<span class="noimg">사진 없음</span>') +
-        '<em class="hs ' + (found ? 'on' : '') + '">' + (found ? '이야기 열림' : '찾으면 눌러요') + '</em>' + esc(h.name) + '<span>' + esc(h.where) + '</span></a></li>';
+        '<em class="hs ' + (found ? 'on' : '') + '">' + (found ? '발견 완료' : '찾으면 눌러요') + '</em>' + esc(h.name) + '<span>' + esc(h.where) + '</span></a></li>';
     }).join('');
-    return '<p class="eyebrow">배달 가방</p><h1 tabindex="-1" class="sr">배달 가방</h1>' +
-      '<div class="progress"><span class="big">' + n + '/' + S.length + '</span><span>배달</span></div>' +
-      '<div class="dots" aria-hidden="true">' + dots + '</div>' +
+    return '<p class="eyebrow">DELIVERY BAG</p><h1 tabindex="-1" class="dl-map-title">나의 배달 가방</h1>' +
+      progressHTML(n, hiddenCount()) +
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
-      (CONFIG.MAP_IMG ? '<details class="mapbox"><summary>배달 지도</summary>' + mapImg() + '</details>' : '') +
-      '<ul class="st-list">' + list + '</ul>' +
+      (CONFIG.MAP_IMG ? '<details class="mapbox"><summary>배달 지도 확인하기</summary>' + mapImg() + '</details>' : '') +
+      '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list">'+list+'</ul>':'<p class="card" style="color:#c8102e;font-weight:bold;">모든 편지를 수집했어요!</p>')+(n?'<details class="mapbox dl-completed"><summary>수집 완료한 편지 ('+n+'통)</summary><div style="padding:12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
       '<h2>정원을 찾아 주세요</h2>' +
       '<div class="env-card"><div class="inner"><p style="margin-bottom:4px">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p><ul class="clues">' + clues + '</ul>' +
       '<a class="btn ghost" href="#reply" style="margin-top:14px">정원에게 답장하기</a></div></div>' +
@@ -575,8 +666,8 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
     return '<div class="' + (animate ? 'letter-in' : '') + '" id="letterBox">' + ls +
       '<p class="ask">이 편지를 예술촌까지 가져다주실래요?</p>' +
       (s.note ? '<p class="note">' + esc(s.note) + '</p>' : '') +
-      '<div class="stack" style="margin-top:16px"><a class="btn navy" href="#map">배달 가방에 넣기</a>' +
-      (next ? '<a class="btn ghost" href="#s' + next + '">다음 잠긴 정거장 ' + next + '번 보기</a>' : '<a class="btn" href="#arrive">예술촌으로 가기</a>') +
+      '<div class="stack" style="margin-top:16px"><a class="btn navy" href="#map">배달 가방에 담기</a>' +
+      (next ? '<a class="btn ghost" href="#s' + next + '">다음 미개봉 정거장 ' + next + '번 보기</a>' : '<a class="btn" href="#arrive">예술촌으로 가기</a>') +
       '</div></div>';
   }
   function nextStation(id) {
@@ -596,19 +687,19 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
     return head +
       '<div id="lockBox"><form class="card" id="qf" autocomplete="off" novalidate style="margin-top:18px">' +
       '<label class="q" for="ans">' + esc(s.q) + '</label>' +
-      '<input class="ans" id="ans" name="ans" type="text" inputmode="text" enterkeyhint="done" placeholder="그림 속 단서를 입력" autocapitalize="off" spellcheck="false">' +
+      '<input class="ans" id="ans" name="ans" type="text" inputmode="text" enterkeyhint="done" placeholder="우체통에서 발견한 단서 입력" autocapitalize="off" spellcheck="false">' +
       '<div class="msg ' + (tries >= 2 ? 'hint' : '') + '" id="msg" role="status">' + (tries >= 2 ? '살짝 힌트: ' + esc(s.hint) : '') + '</div>' +
-      '<button class="btn" type="submit">편지 열기</button>' +
+      '<button class="btn" type="submit">편지봉투 열기</button>' +
       '</form>' +
       '<div class="nav-st"><a class="btn ghost" href="#map">배달 가방</a></div></div>';
   }
 
-  function storyHTML(h) {
-    return '<article class="letter letter-in"><div class="paper">' +
+  function storyHTML(h, animate) {
+    return '<article class="letter' + (animate ? ' letter-in dl-found' : '') + '"><div class="paper">' +
       '<p class="to">' + esc(h.story.to) + '</p>' +
       h.story.body.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') +
       '<p class="sign">— ' + esc(h.story.sign) + '</p></div></article>' +
-      '<p class="ask" style="font-size:17px">숨은 이야기를 찾았어요</p>' +
+      '<p class="ask" style="font-size:17px">거리 속 숨은 이야기를 발견했어요!</p>' +
       '<div class="stack"><a class="btn navy" href="#map">배달 가방으로</a></div>';
   }
   function vHidden(id) {
@@ -621,7 +712,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
     var tries = state.tries['h' + id] || 0;
     return head + '<div id="lockBox"><form class="card" id="hf" autocomplete="off" novalidate style="margin-top:18px">' +
       '<label class="q" for="ans">' + esc(h.q) + '</label>' +
-      '<input class="ans" id="ans" type="text" enterkeyhint="done" placeholder="그림 속 단서를 입력" autocapitalize="off" spellcheck="false">' +
+      '<input class="ans" id="ans" type="text" enterkeyhint="done" placeholder="우체통에서 발견한 단서 입력" autocapitalize="off" spellcheck="false">' +
       '<div class="msg ' + (tries >= 2 ? 'hint' : '') + '" id="msg" role="status">' + (tries >= 2 ? '살짝 힌트: ' + esc(h.hint) : '') + '</div>' +
       '<button class="btn" type="submit">숨은 이야기 열기</button></form>' +
       '<div class="nav-st"><a class="btn ghost" href="#map">배달 가방</a></div></div>';
@@ -657,7 +748,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       box = '<div class="magnet"><h3>편지 ' + (need - n) + '통만 더!</h3><p style="margin:0;font-size:16px">기념 마그넷은 편지 ' + need + '통 이상 배달하면 받을 수 있어요. 거리로 돌아가 편지를 더 열어 오세요.</p></div>' +
         '<a class="btn ghost" href="#map">배달 가방 보기</a>';
     }
-    return '<h1 tabindex="-1" class="sr">배달 완료</h1>' + stampSvg(fmt(state.arrivedAt)) +
+    return '<h1 tabindex="-1" class="sr">배달 완료</h1>' + stampSvg(fmt(state.arrivedAt)) + '<h2 class="dl-done-title">당신의 배달이 도착했습니다.</h2><p class="muted" style="text-align:center">당신이 모아 온 마음들이 마침내 도착했습니다.</p>' +
       '<div class="stats"><div><b>' + n + '통</b><span>배달한 편지</span></div><div><b>' + hiddenCount() + '개</b><span>숨은 이야기</span></div><div><b style="font-size:16px;line-height:2.1">' + fmt(state.arrivedAt) + '</b><span>도착</span></div></div>' +
       box + '<a class="btn navy" href="#reply" style="margin-top:12px">정원에게 답장 · 응모하기</a>';
   }
@@ -689,6 +780,8 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
     else if (ROUTES[h]) html = { home: vHome, map: vMap, arrive: vArrive, done: vDone, reply: vReply }[h]();
     else { h = 'home'; html = vHome(); }
     $app.innerHTML = html;
+    if (h === 'map') pendingBag = false;
+    if (h === 'done' && pendingStamp) { var stamp = $app.querySelector('.stamp'); if (stamp && !reduce) stamp.classList.add('dl-stamping'); pendingStamp = false; }
     document.getElementById('hdrProg').textContent = '배달 가방 ' + openedCount() + '/' + S.length;
     window.scrollTo(0, 0);
     var t = $app.querySelector('h1'); if (t && !firstRender) { try { t.focus({ preventScroll: true }); } catch (e) {} }
@@ -705,15 +798,15 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       hf.addEventListener('submit', function (e) {
         e.preventDefault();
         var hh = CONFIG.HIDDEN[hid - 1], v = document.getElementById('ans').value, msg = document.getElementById('msg');
-        if (!norm(v)) { msg.className = 'msg err'; msg.textContent = '그림 속 단서를 입력해 주세요.'; return; }
+        if (!norm(v)) { msg.className = 'msg err'; msg.textContent = '우체통에서 발견한 단서를 입력해 주세요.'; return; }
         if (match(v, hh.answers)) {
           state.hidden['h' + hid] = Date.now(); save();
           track('hidden_open', { hidden: hid });
-          document.getElementById('lockBox').outerHTML = storyHTML(hh);
+          document.getElementById('lockBox').outerHTML = storyHTML(hh, !reduce);
         } else {
           var k = 'h' + hid; state.tries[k] = (state.tries[k] || 0) + 1; save();
           if (state.tries[k] >= 2) { msg.className = 'msg hint'; msg.textContent = '살짝 힌트: ' + hh.hint; }
-          else { msg.className = 'msg err'; msg.textContent = '음, 그림을 한 번 더 천천히 볼까요?'; }
+          else { msg.className = 'msg err'; msg.textContent = '우체통을 조금 더 자세히 살펴볼까요?'; }
         }
       });
       return;
@@ -723,20 +816,20 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var s = S[sid - 1], v = document.getElementById('ans').value, msg = document.getElementById('msg');
-        if (!norm(v)) { msg.className = 'msg err'; msg.textContent = '그림 속 단서를 입력해 주세요.'; return; }
+        if (!norm(v)) { msg.className = 'msg err'; msg.textContent = '우체통에서 발견한 단서를 입력해 주세요.'; return; }
         if (match(v, s.answers)) {
-          state.opened['s' + sid] = Date.now(); save();
+          state.opened['s' + sid] = Date.now(); save(); pendingBag = !reduce;
           track('letter_open', { station: sid });
           document.getElementById('hdrProg').textContent = '배달 가방 ' + openedCount() + '/' + S.length;
           var box = document.getElementById('lockBox');
           if (reduce) { box.outerHTML = letterHTML(s, false); return; }
-          box.innerHTML = '<div class="envelope opening" aria-hidden="true"><div class="body"></div><div class="flap"></div><div class="seal"></div></div><p class="sr">편지가 열립니다</p>';
-          setTimeout(function () { var b = document.getElementById('lockBox'); if (b) b.outerHTML = letterHTML(s, true); }, 850);
+          box.innerHTML = miniEnvelope(s.name);
+          setTimeout(function () { if (box.isConnected && document.getElementById('lockBox') === box) box.outerHTML = letterHTML(s, true); }, 900);
         } else {
           var k = 's' + sid; state.tries[k] = (state.tries[k] || 0) + 1; save();
           track('wrong_answer', { station: sid, tries: state.tries[k] });
           if (state.tries[k] >= 2) { msg.className = 'msg hint'; msg.textContent = '살짝 힌트: ' + s.hint; }
-          else { msg.className = 'msg err'; msg.textContent = '음, 그림을 한 번 더 천천히 볼까요?'; }
+          else { msg.className = 'msg err'; msg.textContent = '우체통을 조금 더 자세히 살펴볼까요?'; }
         }
       });
       return;
@@ -747,7 +840,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
         e.preventDefault();
         var v = document.getElementById('code').value, msg = document.getElementById('msg');
         if (match(v, CONFIG.ARRIVAL_CODES)) {
-          state.arrivedAt = Date.now(); save();
+          state.arrivedAt = Date.now(); save(); pendingStamp = true;
           track('arrive', { letters: openedCount() });
           location.hash = '#done';
         } else {
@@ -770,6 +863,416 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       if (fb) fb.addEventListener('click', function () { track('form_click'); });
     }
   }
+
+// ===== 사용자 터치형 오프닝 =====
+
+var originalHeroHTML = heroHTML;
+
+introShouldPlay = function () {
+  return false;
+};
+
+var tapStyle = document.createElement('style');
+
+tapStyle.textContent = `
+.dl-hero.is-waiting .dl-paper {
+  visibility: hidden;
+}
+
+.dl-hero.is-waiting .dl-env-back,
+.dl-hero.is-waiting .dl-env-front,
+.dl-hero.is-waiting .dl-env-flap,
+.dl-hero.is-waiting .dl-env-seal {
+  visibility: visible;
+}
+
+.dl-hero.is-waiting .dl-start,
+.dl-hero.is-waiting .dl-sub {
+  visibility: hidden;
+}
+
+.dl-hero.is-waiting ~ *,
+.dl-hero.is-opening ~ * {
+  display: none;
+}
+
+.dl-tap-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  z-index: 20;
+  cursor: pointer;
+  color: #86735c;
+  font-family: var(--serif);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dl-tap-message {
+  position: absolute;
+  top: 30px;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.dl-tap-message small {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.dl-hero.is-opening .dl-paper,
+.dl-hero.is-opening .dl-env-flap {
+  animation-duration: 2.5s;
+}
+
+.dl-hero.is-opening .dl-top {
+  animation-delay: 1.55s;
+  animation-duration: .65s;
+}
+
+.dl-hero.is-opening .dl-env-back,
+.dl-hero.is-opening .dl-env-front {
+  animation-delay: 1.2s;
+  animation-duration: .4s;
+}
+
+.dl-hero.is-opening .dl-bottom > * {
+  animation-delay: 1.95s;
+  animation-duration: .3s;
+}
+
+.dl-hero.is-opening .dl-start,
+.dl-hero.is-opening .dl-sub {
+  animation-delay: 2.2s;
+  animation-duration: .3s;
+}
+
+.dl-hero.is-opening .dl-opening-note {
+  display: none;
+}
+`;
+
+document.head.appendChild(tapStyle);
+
+heroHTML = function () {
+
+  var html = originalHeroHTML();
+
+  var started =
+    openedCount() ||
+    hiddenCount() ||
+    state.arrivedAt ||
+    Object.keys(state.tries).length;
+
+  if (introPlayed || started || DEMO) {
+    return html;
+  }
+
+  html = html.replace(
+    'class="dl-hero"',
+    'class="dl-hero is-waiting"'
+  );
+
+  html = html.replace(
+    '<div class="dl-stage">',
+    '<div class="dl-stage">' +
+    '<button type="button" class="dl-tap-open" ' +
+    'aria-label="편지봉투 열기">' +
+    '<span class="dl-tap-message">' +
+    '당신에게 편지가 도착했습니다.' +
+    '<small>편지봉투를 터치해 주세요.</small>' +
+    '</span></button>'
+  );
+
+  return html;
+};
+
+$app.addEventListener('click', function (e) {
+
+  var button = e.target.closest('.dl-tap-open');
+
+  if (!button) return;
+
+  var hero = button.closest('.dl-hero');
+
+  if (!hero.classList.contains('is-waiting')) return;
+
+  markIntroPlayed();
+
+  button.remove();
+
+  hero.classList.remove('is-waiting');
+
+  if (reduce) {
+    var heading = hero.querySelector('h1');
+    if (heading) heading.focus();
+    return;
+  }
+
+  hero.classList.add('is-opening');
+
+  setTimeout(function () {
+
+    if (!hero.isConnected) return;
+
+    hero.classList.remove('is-opening');
+
+    var heading = hero.querySelector('h1');
+
+    if (heading) {
+      heading.focus({ preventScroll: true });
+    }
+
+  }, 2500);
+
+});
+
+// ===== 사용자 터치형 오프닝 끝 =====
+
+// ===== 다림의 편지 V2 통합 업데이트 시작 =====
+(function () {
+  var giftGoal = CONFIG.MIN_LETTERS_FOR_MAGNET;
+  delete CONFIG.HIDDEN[2]; delete CONFIG.HIDDEN_PHOTOS[2]; var hiddenGoal = CONFIG.HIDDEN.filter(Boolean).length;
+  var lastN = openedCount(), lastH = hiddenCount();
+  var giftPending = false, hiddenPending = false;
+  var oldSave = save;
+
+  save = function () {
+    var n = openedCount(), h = hiddenCount();
+    if (lastN < giftGoal && n >= giftGoal && !state.magnetAt) giftPending = true;
+    if (lastH < hiddenGoal && h >= hiddenGoal) hiddenPending = true;
+    lastN = n; lastH = h;
+    return oldSave.apply(this, arguments);
+  };
+
+  var style = document.createElement('style');
+  style.textContent = `
+    .dl-r-card {position:relative;isolation:isolate}
+    .dl-r-card.earned {border-color:#c8102e}
+    .dl-r-card.dl-r-hidden {background:#fffcf3}
+    .dl-r-card.dl-r-hidden.earned {border-color:#b08c43}
+    .dl-r-card.dl-r-hidden strong {color:#98732c}
+    .dl-r-card.dl-r-hidden .dl-meter i {background:#b08c43}
+    .dl-r-icon {float:right;display:inline-block;font:normal 22px/1.6 sans-serif;transform:none}
+    .dl-count .dl-r-status {margin-top:9px;padding-top:8px;border-top:1px solid #e9dfce;font-size:12px;line-height:1.5;font-weight:700;color:#c8102e}
+    .dl-count.dl-r-hidden .dl-r-status {color:#98732c}
+    .dl-r-hidden-note {display:block;color:#98732c;font-weight:700;margin-top:7px;line-height:1.6}
+    .dl-bonus {margin:24px 0;background:#ffffff;border:1px solid #c9ae72;border-radius:10px;overflow:hidden;position:relative;animation:dlBonusGlow 2.4s ease-in-out infinite}
+    .dl-bonus > summary {position:relative;display:block;list-style:none;cursor:pointer;background:#ffffff;border:0;padding:14px 40px 14px 15px;color:#1f2a44}
+    .dl-bonus > summary::-webkit-details-marker {display:none}
+    .dl-bonus > summary:focus-visible {outline:2px solid #98732c;outline-offset:3px}
+    .dl-bonus > summary::after {content:'⌄';position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#98732c;font-size:24px}
+    .dl-bonus[open] > summary::after {content:'⌃'}
+    .dl-bonus-label,.dl-bonus-title,.dl-bonus-sub {display:block}
+    .dl-bonus-label {font-size:10px;letter-spacing:1.5px;font-weight:700;color:#98732c;animation:dlBonusTwinkle 1.8s ease-in-out infinite}
+    .dl-bonus-title {font-size:17px;font-weight:700;line-height:1.5;margin-top:4px;animation:dlBonusTextGlow 2.4s ease-in-out infinite}
+    .dl-bonus-sub {font-size:12px;color:#98732c;margin-top:4px}
+    .dl-bonus-body {padding:14px 15px 16px;border-top:1px solid #e6d8bf}
+.dl-bonus-body h2 {margin-top:0}
+.dl-bonus-body .card {border:0;background:transparent;padding:0;margin:12px 0 0}
+    .dl-bonus-body h2 {color:#98732c;font-size:19px}
+    .dl-bonus-body p {font-size:15px;line-height:1.7}
+   @keyframes dlBonusGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(213,183,120,0);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(213,183,120,.35), 0 0 24px rgba(213,183,120,.18);
+  }
+}
+
+@keyframes dlBonusTwinkle {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: none;
+  }
+  50% {
+    opacity: .92;
+    text-shadow: 0 0 6px rgba(213,183,120,.55), 0 0 10px rgba(213,183,120,.3);
+  }
+}
+
+@keyframes dlBonusTextGlow {
+  0%, 100% {
+    text-shadow: none;
+  }
+  50% {
+    text-shadow: 0 0 8px rgba(213,183,120,.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-bonus, .dl-bonus-label, .dl-bonus-title {
+    animation: none;
+  }
+}
+    .dl-r-toast {position:fixed;z-index:9999;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:460px;margin:0 auto;padding:16px 18px;background:#fffdf7;border:1px solid #d5c6aa;border-left:4px solid #c8102e;border-radius:12px;text-align:center;box-shadow:0 6px 24px #1f2a4433;animation:dlRGlow 1.4s ease;isolation:isolate}
+    .dl-r-toast.secret {border-left-color:#b08c43}
+    .dl-r-toast strong {display:block;color:#c8102e;font-size:16px;line-height:1.5}
+    .dl-r-toast.secret strong {color:#98732c}
+    .dl-r-toast p {font-size:13px;line-height:1.6;color:#1f2a44;margin:7px 0 0}
+    .dl-r-toast-icon {display:inline-block;font:normal 38px/1.25 sans-serif;margin-bottom:6px;animation:dlRBounce .8s ease both}
+    .dl-r-close {position:absolute;top:4px;right:6px;width:40px;height:40px;border:0;background:transparent;font-size:24px;color:#86735c;cursor:pointer}
+    .dl-r-particle {position:absolute;left:50%;top:30px;font:normal 13px sans-serif;color:var(--c);opacity:0;pointer-events:none;animation:dlRBurst 1.3s ease-out both}
+    @keyframes dlRBounce {0%,100%{transform:scale(1)}45%{transform:translateY(-5px) scale(1.22)}75%{transform:scale(.96)}}
+    @keyframes dlRGlow {0%,100%{box-shadow:0 6px 24px #1f2a4433}45%{box-shadow:0 0 26px #d5b77899}}
+    @keyframes dlRBurst {0%{opacity:0;transform:translate(0,0)}25%,60%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+    @media(max-width:350px){.dl-r-icon{font-size:17px}.dl-bonus-title{font-size:15px}}
+    @media(prefers-reduced-motion:reduce){.dl-r-toast,.dl-r-toast-icon{animation:none}.dl-r-particle{display:none}}
+  `;
+  document.head.appendChild(style);
+
+  function particles(hidden) {
+    if (reduce) return '';
+    var colors = hidden ? ['#b08c43','#d5b778','#98732c'] : ['#c8102e','#1f2a44','#d5b778'];
+    var out = '';
+    for (var i = 0; i < 16; i++) {
+      var a = i * Math.PI / 8, d = 35 + (i % 4) * 15;
+      out += '<i class="dl-r-particle" aria-hidden="true" style="--x:' + Math.cos(a)*d + 'px;--y:' + Math.sin(a)*d + 'px;--c:' + colors[i%3] + '">' + (hidden?'✦':'▪') + '</i>';
+    }
+    return out;
+  }
+
+  function showReward(hidden) {
+    if (hidden ? !hiddenPending : !giftPending) return;
+    var hash = location.hash;
+    setTimeout(function () {
+      if (location.hash !== hash || (hidden ? !hiddenPending : !giftPending)) return;
+      if (hidden) hiddenPending = false; else giftPending = false;
+      var old = $app.querySelector('.dl-r-toast');
+      if (old) old.remove();
+      var box = document.createElement('div');
+      box.className = 'dl-r-toast' + (hidden ? ' secret' : '');
+      box.innerHTML = '<button type="button" class="dl-r-close" aria-label="축하 알림 닫기">×</button>' +
+        '<div role="status"><div class="dl-r-toast-icon" aria-hidden="true">' + (hidden?'✦':'🎁') + '</div><strong>' +
+        (hidden?'6개의 숨은 이야기를 모두 찾았어요!<br>배달부님의 숨은 선물을 발견했어요!':'편지 3통 달성!<br>배달부님만을 위한 선물이 준비됐어요!') +
+        '</strong><p>예술촌 1층에서 도착 확인 후 ' + (hidden?'숨은 선물을':'선물을') + ' 받아 가세요.</p></div>' + particles(hidden);
+      $app.appendChild(box);
+      box.querySelector('.dl-r-close').addEventListener('click', function(){box.remove();});
+      setTimeout(function(){box.remove();},5000);
+    },0);
+  }
+
+  // 기존 봉투 개봉이 끝나 편지 본문이 만들어질 때만 알림 실행
+  var oldLetter = letterHTML, oldStory = storyHTML;
+  letterHTML = function () {
+    var html = oldLetter.apply(this, arguments);
+    if (giftPending) showReward(false);
+    return html;
+  };
+  storyHTML = function () {
+    var html = oldStory.apply(this, arguments);
+    if (hiddenPending) showReward(true);
+    return html;
+  };
+
+  progressHTML = function (n,h) {
+    function card(label,value,total,hidden) {
+      var goal = hidden ? hiddenGoal : giftGoal;
+      var done = value >= goal;
+      var status = hidden ? (done?'숨은 선물 발견!':'숨은 선물까지 '+(goal-value)+'개') :
+        (state.magnetAt?'선물 수령 완료':done?'선물 수령 가능!':'선물까지 '+(goal-value)+'통');
+      return '<div class="dl-count dl-r-card'+(hidden?' hidden dl-r-hidden':'')+(done?' earned':'')+(!hidden&&pendingBag&&!reduce?' dl-bagflash':'')+'">'+
+        '<span>'+label+'</span><strong>'+value+' / '+total+'<i class="dl-r-icon" aria-hidden="true">'+(hidden?'✦':'🎁')+'</i></strong>'+
+        '<div class="dl-meter" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+value+'"><i style="width:'+(100*value/total)+'%"></i></div>'+
+        '<span class="dl-r-status">'+status+'</span></div>';
+    }
+    var title = state.magnetAt?'배달부님의 선물 수령 완료!':n>=giftGoal?'편지 3통 달성! 배달부님만을 위한 선물이 준비됐어요!':'편지 3통을 모으면 선물을 받을 수 있어요!';
+    var desc = ((n>=giftGoal&&!state.magnetAt)||h>=hiddenGoal)?'예술촌 1층에서 도착 확인 후 선물을 받아 가세요.':state.magnetAt?'이 기기에서 이미 선물 지급 확인을 마쳤어요.':'';
+    return '<div class="dl-progress">'+card('수집한 편지',n,S.length,false)+card('숨은 이야기',h,hiddenGoal,true)+'</div><div class="dl-reward"><strong>'+title+'</strong>'+(h>=hiddenGoal?'<span class="dl-r-hidden-note">✦ 6개의 숨은 이야기를 모두 찾았어요! 숨은 선물도 받아 가세요.</span>':'')+desc+'</div>';
+  };
+
+  // 기존 숨은 우체통 사진 목록을 그대로 접기·펼치기로 감싸기
+  var oldMap = vMap;
+  vMap = function () {
+    var html = oldMap();
+    var start = html.indexOf('<h2>숨은 우체통 ');
+    var list = html.indexOf('<div class="card"><ul class="hid grid">',start);
+    var end = html.indexOf('<h2>마지막 배달지</h2>',list);
+    if (start < 0 || list < 0 || end < 0) return html;
+    return html.slice(0,start)+'<details class="dl-bonus"><summary><span class="dl-bonus-label">✦ BONUS MISSION</span><span class="dl-bonus-title">특별 임무 : 6개의 숨은 이야기</span><span class="dl-bonus-sub">숨은 이야기 '+hiddenCount()+' / '+hiddenGoal+(hiddenCount()>=hiddenGoal?' · 숨은 선물 발견!':' · 숨은 선물 찾기')+'</span></summary><div class="dl-bonus-body"><h2>이야기 속에 선물이 숨어 있어요!</h2><p>거리 곳곳에 숨겨진 여섯 개의 이야기.<br>모든 이야기를 발견한 배달부님에게는 또 하나의 선물이 기다리고 있답니다.</p><p class="muted">우체통을 찾았다면 사진을 눌러 단서를 입력해 보세요.</p>'+html.slice(list,end)+'</div></details>'+html.slice(end);
+  };
+
+  var oldDone = vDone;
+  vDone = function () {
+    var html = oldDone().replace('기념 마그넷 받기','배달부님의 선물 받기').replace('기념 마그넷은 편지 ','배달부님의 선물은 편지 ');
+    if (state.arrivedAt && hiddenCount() >= hiddenGoal) {
+      html = html.replace('<a class="btn navy" href="#reply" style="margin-top:12px">','<div class="dl-reward" style="border-left-color:#b08c43"><strong style="color:#98732c">✦ 배달부님의 숨은 선물 발견!</strong>이 화면을 예술촌 직원에게 보여 주세요.</div><a class="btn navy" href="#reply" style="margin-top:12px">');
+    }
+    return html;
+  };
+
+  // 개봉 도중 배달 가방으로 이동한 경우에도 달성 안내 표시
+  var oldRoute = route;
+  route = function () {
+    oldRoute.apply(this, arguments);
+    if (location.hash === '#map') {
+      if (giftPending) showReward(false);
+      else if (hiddenPending) showReward(true);
+    }
+  };
+})();
+// ===== 다림의 편지 V2 통합 업데이트 끝 =====
+
+// ===== 전체 글씨 크기 1px 축소 =====
+
+(function () {
+
+  function reduceFont(style) {
+    var size = style.getPropertyValue('font-size');
+    var priority = style.getPropertyPriority('font-size');
+
+    if (/^\d+(\.\d+)?px$/.test(size)) {
+      var n = parseFloat(size);
+      if (n > 10) {
+        style.setProperty('font-size', (n - 1) + 'px', priority);
+      }
+    } else if (size.indexOf('clamp(') === 0) {
+      style.setProperty('font-size', 'calc(' + size + ' - 1px)', priority);
+    }
+  }
+
+  function reduceRules(rules) {
+    Array.from(rules).forEach(function (rule) {
+      if (rule.style) reduceFont(rule.style);
+      if (rule.cssRules) reduceRules(rule.cssRules);
+    });
+  }
+
+  document.querySelectorAll('style').forEach(function (tag) {
+    if (tag.sheet) reduceRules(tag.sheet.cssRules);
+  });
+
+  var processed = new WeakSet();
+
+  function reduceInline(root) {
+    if (root.nodeType !== 1) return;
+    var elements = [root].concat(Array.from(root.querySelectorAll('[style]')));
+    elements.forEach(function (el) {
+      if (processed.has(el)) return;
+      processed.add(el);
+      reduceFont(el.style);
+    });
+  }
+
+  reduceInline(document.body);
+
+  new MutationObserver(function (records) {
+    records.forEach(function (record) {
+      record.addedNodes.forEach(reduceInline);
+    });
+  }).observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+})();
+
+// ===== 전체 글씨 크기 축소 끝 =====
 
   window.addEventListener('hashchange', route);
   route();
